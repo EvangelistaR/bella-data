@@ -13,6 +13,7 @@ Projeto do **Bootcamp Software Engineering Project** (MBA em Engenharia de Softw
 |--|--|
 | Jéssica Arruda | Product Owner |
 | Rafael Silva | Tech Lead |
+| Bruno Salomão | Quality & Ops |
 
 Papéis do bootcamp (um por integrante; todos operam agentes e revisam PRs):
 
