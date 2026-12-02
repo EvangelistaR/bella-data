@@ -32,6 +32,7 @@ Papéis do bootcamp (um por integrante; todos operam agentes e revisam PRs):
 |--|--|
 | Lean Canvas | [docs/produto/lean-canvas.md](docs/produto/lean-canvas.md) · [versão visual](docs/produto/lean-canvas.html) |
 | Hipótese | [docs/produto/hipotese.md](docs/produto/hipotese.md) |
+| AI Canvas | [docs/produto/ai-canvas.md](docs/produto/ai-canvas.md) |
 | PRD | [docs/produto/PRD.md](docs/produto/PRD.md) |
 | Especificação funcional (histórias e critérios de aceite) | [docs/specs/especificacao-funcional.md](docs/specs/especificacao-funcional.md) |
 | Harness do agente | [AGENTS.md](AGENTS.md) |
