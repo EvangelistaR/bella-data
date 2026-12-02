@@ -2,6 +2,7 @@
 
 **Projeto:** BellaData · **Checkpoint:** 02 (Discovery)
 **Tempo estimado:** 5 minutos · **17 perguntas**
+**Papel de quem responde:** `[ ] Gestor(a) / Administrador(a)` · `[ ] Recepção` · `[ ] Profissional / Esteticista`
 
 ---
 
@@ -14,8 +15,8 @@
 - [ ] Mais de 10
 
 **2. A clínica realiza procedimentos invasivos (preenchimento, toxina botulínica, microagulhamento etc.)?**
-- [ ] Sim
-- [ ] Não
+- [ ] Sim *(direciona para a questão 10 após a documentação)*
+- [ ] Não *(pode pular a questão 10)*
 
 ---
 
@@ -34,22 +35,29 @@
 - [ ] Às vezes (1–4× por mês)
 - [ ] Com frequência (mais de 4× por mês)
 
-**5. Em média, qual a taxa de pacientes que faltam sem avisar?**
+**5. Em média, nos últimos meses, qual é a taxa de pacientes que faltam sem avisar?**
 - [ ] Menos de 5%
 - [ ] Entre 5% e 15%
 - [ ] Entre 15% e 30%
 - [ ] Mais de 30%
-- [ ] Não sei informar
+- [ ] Não sei informar *(se marcar esta opção, responda abaixo)*
+  - **Percepção sobre as faltas sem aviso:**
+  - [ ] Ocorrem pouco (raramente atrapalha a agenda)
+  - [ ] Ocorrem com frequência moderada
+  - [ ] Ocorrem muito (é um problema recorrente)
 
 **6. A clínica faz confirmação de presença antes do atendimento? Se sim, como?**
 - [ ] Sim, por WhatsApp
 - [ ] Sim, por telefone
+- [ ] Sim, por SMS / sistema automático
 - [ ] Sim, por mais de um canal
 - [ ] Não fazemos confirmação
+- [ ] Outro: __________
 
 **7. Quando o paciente avisa que não vai, o que acontece com o horário?**
 - [ ] Fica vazio
 - [ ] Tentamos encaixar outro paciente
+- [ ] Remarcamos para outro dia
 - [ ] Outro: __________
 
 ---
@@ -62,12 +70,12 @@
 - [ ] Sistema próprio
 - [ ] Não fazemos anamnese formal
 
-**9. A clínica registra fotos de antes e depois?**
+**9. A clínica registra fotos de antes e depois (para acompanhamento/prontuário)?**
 - [ ] Sim, sempre
 - [ ] Às vezes
 - [ ] Não
 
-**10. *(Se realiza procedimentos invasivos)* Como os contratos/termos são feitos hoje?**
+**10. *(Se realiza procedimentos invasivos)* Como os contratos/termos para procedimentos invasivos são feitos hoje?**
 - [ ] Papel impresso, assinado à caneta
 - [ ] Assinatura digital em sistema ou app
 - [ ] Não usamos contratos formais
@@ -124,8 +132,9 @@
 - [ ] Provavelmente sim
 - [ ] Talvez
 - [ ] Provavelmente não
+- [ ] Certamente não
 
-**17. Quanto a clínica pagaria por mês por esse tipo de solução?**
+**17. Quanto a clínica pagaria por mês (valor total da assinatura) por esse tipo de solução?**
 - [ ] Até R$ 99
 - [ ] R$ 100–199
 - [ ] R$ 200–399
@@ -136,14 +145,15 @@
 
 ## Mapeamento: perguntas → artefatos do projeto
 
-| Perguntas | Alimenta |
-|---|---|
-| 1–2 | Validação do segmento de primeiros clientes (Lean Canvas) |
-| 3–4 | Dor de agendamento e marcação duplicada |
-| 5–6 | **Métrica principal:** taxa de faltas (linha de base) |
-| 7 | PD02 (cancelamento), PD03 (resposta ao lembrete) |
-| 8–9 | PD05 (anamnese fixa) |
-| 10 | PD06, PD08 (contratos e validade) |
-| 11–12 | **Priorização MoSCoW** |
-| 13–15 | **AI Canvas** — assistente de IA no WhatsApp (HU26) |
-| 16–17 | Lean Canvas (receita e adoção) |
+| Perguntas | Alimenta | Observação |
+|---|---|---|
+| Papel do respondente | Recorte da análise | Diferencia percepção da gestão/recepção vs. rotina direta do profissional (especialmente em 13–15). |
+| 1–2 | Validação do segmento de primeiros clientes (Lean Canvas) | Cruzar porte (1) com ticket (17). |
+| 3–4 | Dor de agendamento e marcação duplicada | — |
+| 5–6 | **Métrica principal:** taxa de faltas (linha de base) | Quando não souber o percentual na 5, registra percepção qualitativa da frequência de faltas. |
+| 7 | Insumo para PD02 (cancelamento) e PD03 (resposta ao lembrete) | Cobre desistência avisada; regras de prazo/não resposta ainda dependem de definição da clínica. |
+| 8–9 | Validação de uso atual (insumo para PD05 e HU16) | Não define os campos fixos da anamnese (PD05). |
+| 10 | Validação do processo atual (insumo para PD06 e PD08) | Não define bloqueio vs. alerta (PD06) nem requisitos jurídicos (PD08). |
+| 11–12 | **Priorização MoSCoW** | Compara os 4 pilares do MVP; a utilidade do assistente de IA é avaliada separadamente em 14. |
+| 13–15 | **AI Canvas** — assistente de IA no WhatsApp (HU26) | Atenção: pela RN21, dados clínicos (anamnese, fotos, contratos) não são enviados no WhatsApp; demanda por "Histórico" em 15 deve ser lida sob essa restrição. |
+| 16–17 | Lean Canvas (receita e adoção) | — |
