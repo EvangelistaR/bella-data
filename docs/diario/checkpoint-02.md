@@ -24,3 +24,10 @@
 - **Iterações com a PO:** versão inicial tinha 36 perguntas (~20 min); a PO pediu redução para 5 minutos; o agente enxugou para 16 perguntas mantendo cobertura das pendências críticas. Após atualização do repositório com a decisão da IA (branch `checkpoint-02`), o agente revisou o bloco de IA: substituiu a previsão de risco de falta (descartada) pelo assistente no WhatsApp (HU26, RN20–RN22), adicionando a pergunta 13 (como o profissional consulta a agenda hoje) e a pergunta 15 (que informação mais precisa). Total final: 17 perguntas.
 - **Onde o agente se conteve:** não alterou `docs/produto/` nem `docs/specs/`; apenas criou o arquivo novo de pesquisa. Não inventou perguntas sobre funcionalidades fora do escopo do MVP.
 - **Pendente:** validação do questionário com o POD antes de aplicar nas clínicas.
+
+## 02/12/2026 · AI Canvas (issue #7)
+
+- **Pedido:** o integrante do POD entregou o AI Canvas em PDF e pediu para resolver a issue #7, que exige o arquivo `docs/produto/ai-canvas.md`.
+- **O que o agente fez:** transcreveu o PDF para `docs/produto/ai-canvas.md` (proposta de valor, casos de uso, dados e contexto, capacidades, segurança e LGPD com RN20–RN22, custo do erro, evals e pendências) e incluiu o link na tabela de documentos do README. Conferiu as referências (HU01, HU02, HU03, HU06, HU12, HU23, HU25, HU26 e seus 8 critérios, RN01, RN18, RN20–RN22, PD09, PD10, PD12, PA07) contra a especificação.
+- **Onde o agente se conteve:** não alterou a especificação nem `hipotese.md`; os itens sem respaldo na especificação seguem marcados como *(proposta)*. A pasta `/evals/` não foi criada.
+- **Pendente com a PO:** reconhecimento obrigatório pelo número de WhatsApp (RN22), metas dos evals e métricas do assistente.
