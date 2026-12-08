@@ -136,12 +136,12 @@ flowchart LR
 | RN04 | A reserva não confirmada em 5 minutos expira e o horário volta a ficar disponível. | MVP |
 | RN05 | Um horário de um profissional admite um único agendamento confirmado; a confirmação é gravada por inteiro ou não é gravada. | Descrição do projeto |
 | RN06 | Após a confirmação, a disponibilidade é atualizada imediatamente para todos os usuários. | MVP |
-| RN07 | O lembrete é enviado por WhatsApp e por e-mail 24 horas antes do atendimento. Os atendimentos das próximas 24 horas são verificados a cada 30 ou 60 minutos, então o envio ocorre até um intervalo depois de completar 24 horas de antecedência (ver PD04). | Descrição do projeto, MVP e proposta |
+| RN07 | O lembrete é enviado por WhatsApp e por e-mail 24 horas antes do atendimento. Os atendimentos das próximas 24 horas são verificados a cada 30 minutos, então o envio ocorre até 30 minutos depois de completar 24 horas de antecedência. Agendamento feito com menos de 24 horas de antecedência recebe o lembrete uma única vez, na primeira verificação após a confirmação. | Descrição do projeto, MVP e proposta; Tech Lead 08/12/2026 (PD04) |
 | RN08 | O lembrete por WhatsApp solicita a confirmação do horário, com as opções "Sim" e "Não". | MVP e proposta |
 | RN09 | O e-mail de lembrete traz anexo de calendário compatível com Google Agenda e Apple Calendar. | MVP |
 | RN10 | No MVP, a anamnese usa formulários fixos, exportáveis em PDF. | MVP |
 | RN11 | As fotos do paciente são classificadas como "Antes" ou "Depois" e ficam no histórico individual do paciente. | MVP |
-| RN12 | Procedimentos invasivos têm contrato gerado a partir de modelo parametrizável e assinado digitalmente pelo paciente (ver PD06). | Descrição do projeto e MVP |
+| RN12 | Procedimentos invasivos têm contrato gerado a partir de modelo parametrizável e assinado digitalmente pelo paciente. Quais procedimentos são invasivos é definido pela clínica e pelo Jurídico (ver PD06). | Descrição do projeto e MVP |
 | RN13 | Contrato ou termo assinado não pode ser alterado nem excluído; fica vinculado ao perfil do paciente em PDF não editável. | Descrição do projeto e proposta |
 | RN14 | Fotos e informações de saúde são dados sensíveis: acesso restrito aos perfis autorizados e protegidos por criptografia. | Descrição do projeto |
 | RN15 | As funcionalidades são liberadas conforme o perfil do usuário. | Descrição do projeto |
@@ -180,7 +180,7 @@ flowchart LR
 1. **Dado** um procedimento cadastrado, **quando** o paciente for agendar, **então** o procedimento aparece entre as opções.
 1. **Dado** um procedimento com duração de 60 minutos, **quando** o paciente o escolher, **então** só são oferecidos horários com 60 minutos livres seguidos na grade do profissional.
 1. **Dado** um procedimento sem duração informada, **quando** o administrador tentar salvar, **então** a gravação é bloqueada e o campo é indicado.
-1. **Dado** um procedimento marcado como invasivo, **quando** for realizado um atendimento com ele, **então** o sistema indica que é necessário contrato (ver PD06).
+1. **Dado** um procedimento marcado como invasivo, **quando** for realizado um atendimento com ele, **então** o sistema indica que é necessário contrato.
 1. **Dado** um usuário sem o perfil de administrador, **quando** acessar o cadastro de procedimentos, **então** a ação não é exibida.
 
 ### HU03 - Gerenciar usuários e perfis de acesso
@@ -225,7 +225,7 @@ flowchart LR
 **Regras relacionadas:** RN14
 
 **Critérios de aceite**
-1. **Dado** um paciente que preencheu os dados obrigatórios e aceitou o termo de consentimento, **quando** concluir o cadastro, **então** pode agendar horários (ver PD09).
+1. **Dado** um paciente que preencheu os dados obrigatórios e aceitou o termo de consentimento, **quando** concluir o cadastro, **então** pode agendar horários. Dados obrigatórios (proposta; ver PD09): nome completo, data de nascimento, telefone/WhatsApp e e-mail.
 1. **Dado** um paciente que não aceitou o termo de consentimento, **quando** tentar concluir o cadastro, **então** o cadastro não é concluído e o motivo é informado.
 1. **Dado** um paciente que já possui cadastro com o mesmo contato, **quando** tentar se cadastrar de novo, **então** é orientado a acessar o cadastro existente.
 
@@ -236,7 +236,7 @@ flowchart LR
 **Regras relacionadas:** RN14
 
 **Critérios de aceite**
-1. **Dado** os dados obrigatórios preenchidos, **quando** a recepção salvar, **então** o paciente fica disponível para agendamento (ver PD09).
+1. **Dado** os dados obrigatórios preenchidos, **quando** a recepção salvar, **então** o paciente fica disponível para agendamento. Dados obrigatórios (proposta; ver PD09): nome completo, data de nascimento, telefone/WhatsApp e e-mail; o CPF é exigido apenas ao gerar contrato (HU18).
 1. **Dado** um paciente já cadastrado com o mesmo contato, **quando** a recepção tentar cadastrá-lo, **então** o sistema avisa e mostra o cadastro existente.
 1. **Dado** um usuário com perfil de profissional, **quando** acessar o cadastro de pacientes, **então** a inclusão não é exibida (proposta).
 
@@ -333,7 +333,7 @@ flowchart LR
 **Regras relacionadas:** RN10, RN14
 
 **Critérios de aceite**
-1. **Dado** um paciente em atendimento, **quando** o profissional abrir a anamnese, **então** é exibido o formulário fixo aplicável (ver PD05).
+1. **Dado** um paciente em atendimento, **quando** o profissional abrir a anamnese, **então** é exibido o formulário fixo de anamnese, o mesmo para todos os procedimentos no MVP (proposta; ver PD05). Campos obrigatórios (proposta): alergias, medicamentos em uso, gestação ou lactação, doenças pré-existentes, cirurgias ou procedimentos recentes e queixa principal.
 1. **Dado** um campo obrigatório não preenchido, **quando** o profissional salvar, **então** a gravação é bloqueada e o campo é indicado.
 1. **Dado** uma anamnese salva, **quando** o histórico do paciente for consultado, **então** ela aparece com data e profissional responsável.
 1. **Dado** um usuário com perfil de recepção, **quando** tentar acessar a anamnese, **então** o conteúdo não é exibido (proposta).
@@ -384,7 +384,7 @@ flowchart LR
 1. **Dado** um atendimento de procedimento invasivo, **quando** o profissional gerar o contrato, **então** o texto do modelo é exibido com nome do paciente, CPF, procedimento, valor, data e riscos preenchidos.
 1. **Dado** um paciente sem CPF no cadastro, **quando** o profissional tentar gerar o contrato, **então** é avisado de que o CPF precisa ser informado.
 1. **Dado** um procedimento invasivo sem modelo de contrato cadastrado, **quando** o profissional tentar gerar o contrato, **então** é avisado de que falta o modelo.
-1. **Dado** um procedimento invasivo sem contrato assinado, **quando** o profissional tentar registrar o procedimento como realizado, **então** o sistema bloqueia ou alerta (ver PD06).
+1. **Dado** um procedimento invasivo sem contrato assinado, **quando** o profissional tentar registrar o procedimento como realizado, **então** o sistema bloqueia o registro (proposta; ver PD06).
 
 ### HU19 - Assinar o contrato no dispositivo
 
@@ -419,7 +419,7 @@ flowchart LR
 **Critérios de aceite**
 1. **Dado** um agendamento confirmado, **quando** a verificação periódica encontrar o atendimento a 24 horas ou menos de acontecer, **então** o paciente recebe no WhatsApp a mensagem com data, hora, profissional e procedimento, e o pedido de confirmação com as opções "Sim" e "Não".
 1. **Dado** um lembrete já enviado para o agendamento, **quando** ocorrer a verificação seguinte, **então** o lembrete não é enviado de novo.
-1. **Dado** um agendamento feito com menos de 24 horas de antecedência, **quando** ocorrer a verificação, **então** aplica-se a regra definida na PD04.
+1. **Dado** um agendamento feito com menos de 24 horas de antecedência, **quando** ocorrer a verificação, **então** o lembrete é enviado uma única vez, na primeira verificação após a confirmação (RN07).
 1. **Dado** um agendamento cancelado antes do envio, **quando** chegar o momento do lembrete, **então** nenhuma mensagem é enviada.
 1. **Dado** uma falha no envio, **quando** o lembrete não for entregue, **então** a falha fica registrada e visível para a recepção (proposta).
 1. **Dado** um paciente sem número de WhatsApp, **quando** chegar o momento do lembrete, **então** apenas o e-mail é enviado (ver PA10).
@@ -484,12 +484,12 @@ flowchart LR
 | PD01 | ~~Ordem de escolha no agendamento e origem da duração do horário.~~ A proposta define: o paciente escolhe procedimento e profissional, e a duração vem do tipo de procedimento (RN16, RN17). Falta definir se o paciente pode escolher "qualquer profissional". | HU02, HU08 | Clínica | Resolvida em parte |
 | PD02 | Política de cancelamento e remarcação: se é permitido pelo aplicativo, antecedência mínima e limite de remarcações. | HU13 | Clínica | Aberta |
 | PD03 | O que fazer quando o paciente responde "Não" ou não responde ao lembrete: liberar o horário, avisar a recepção, prazo. As opções "Sim" e "Não" estão definidas na proposta (RN08). | HU23, HU24 | Clínica | Aberta |
-| PD04 | ~~Tolerância do envio "24 horas antes".~~ A proposta define verificação a cada 30 ou 60 minutos (RN07). Falta escolher o intervalo e definir a regra para agendamentos feitos com menos de 24 horas de antecedência. | RN07, HU21, HU22 | Clínica | Resolvida em parte |
-| PD05 | Conteúdo dos formulários fixos de anamnese: quantos, quais perguntas, quais obrigatórias e se variam por procedimento. | HU14 | Clínica / equipe clínica | Aberta |
-| PD06 | Quais procedimentos são invasivos e se a falta de contrato assinado bloqueia o procedimento ou apenas alerta. | RN12, HU02, HU18 | Clínica / Jurídico | Aberta |
+| PD04 | ~~Tolerância do envio "24 horas antes".~~ O Tech Lead definiu (08/12/2026): verificação a cada 30 minutos; agendamento com menos de 24 horas de antecedência recebe o lembrete na primeira verificação após a confirmação (RN07). | RN07, HU21, HU22 | Clínica / Tech Lead | Resolvida |
+| PD05 | Conteúdo dos formulários fixos de anamnese: quantos, quais perguntas, quais obrigatórias e se variam por procedimento. **Proposta:** um formulário único para todos os procedimentos (variação por procedimento é PA01); obrigatórios: alergias, medicamentos em uso, gestação ou lactação, doenças pré-existentes, cirurgias ou procedimentos recentes e queixa principal; a lista final de perguntas é da equipe clínica. | HU14 | Clínica / equipe clínica | Proposta, aguarda PO |
+| PD06 | Quais procedimentos são invasivos e se a falta de contrato assinado bloqueia o procedimento ou apenas alerta. **Proposta:** cada procedimento tem a marcação "invasivo", definida pela clínica e pelo Jurídico (a lista ainda falta); a falta de contrato assinado **bloqueia** o registro do procedimento como realizado. | RN12, HU02, HU18 | Clínica / Jurídico | Proposta, aguarda PO |
 | PD07 | ~~Campos variáveis dos contratos.~~ A proposta define nome do paciente, CPF, procedimento, valor, data e riscos (RN19). Falta o texto-base de cada modelo. | HU04, HU18 | Jurídico | Resolvida em parte |
 | PD08 | Requisitos de validade jurídica da assinatura por *touchscreen*: identificação do signatário, evidências guardadas, envio de cópia ao paciente. | HU19 | Jurídico | Aberta |
-| PD09 | Dados obrigatórios do cadastro do paciente (o CPF é necessário ao menos para o contrato, RN19), necessidade de login para agendar e texto do termo de consentimento LGPD, inclusive uso de imagem. | HU06, HU07, HU18 | Clínica / Jurídico (DPO) | Aberta |
+| PD09 | Dados obrigatórios do cadastro do paciente (o CPF é necessário ao menos para o contrato, RN19), necessidade de login para agendar e texto do termo de consentimento LGPD, inclusive uso de imagem. **Proposta:** obrigatórios nome completo, data de nascimento, telefone/WhatsApp, e-mail e aceite do termo; CPF exigido só ao gerar contrato; termo com finalidade, dados de saúde, WhatsApp (PA07), uso de imagem em aceite separado e contato do DPO, com redação final do DPO; a necessidade de login para o paciente agendar segue aberta. | HU06, HU07, HU18 | Clínica / Jurídico (DPO) | Proposta, aguarda PO |
 | PD10 | Prazo de guarda de fotos, anamneses e contratos, e tratamento de pedido de exclusão de dados frente à guarda não editável dos termos. | RN13, RN14 | Jurídico (DPO) | Aberta |
 | PD11 | ~~Bloqueios na grade.~~ A proposta define que o profissional bloqueia os próprios horários de folga (RN18, HU25). Falta definir quem cadastra a grade base (dias, horários, intervalos), se o profissional pode alterá-la e quem vê a grade de quem. | HU01, HU12, HU25 | Clínica | Resolvida em parte |
 | PD12 | ~~Como o assistente identifica o profissional.~~ A PO definiu: pelo número de WhatsApp ou pelo nome cadastrado (RN22). | HU26 | POD / Tech Lead | Resolvida |
@@ -530,3 +530,4 @@ flowchart LR
 | 16/11/2026 | IA no produto | POD | A IA do produto é um assistente no WhatsApp para os profissionais consultarem agenda do dia, clientes e procedimentos (HU26, RN20); a previsão do risco de falta foi descartada. Abertas PD12 a PD14. |
 | 17/11/2026 | Assistente de IA no WhatsApp | PO | RN20 confirmada; PD12 a PD14 resolvidas: reconhecimento pelo número ou pelo nome, respostas com nome, data, horário e procedimento, uso só pelo profissional (RN21, RN22). |
 | 18/11/2026 | Assistente de IA no WhatsApp | PO | Situação da confirmação incluída nas respostas do assistente (RN21). |
+| 08/12/2026 | Resolução de pendências (issue #9) | Tech Lead | PD04 resolvida: verificação a cada 30 minutos e lembrete na primeira verificação para agendamentos com menos de 24 horas (RN07). PD05, PD06 e PD09 receberam proposta e aguardam validação da PO, do Jurídico e do DPO. |
