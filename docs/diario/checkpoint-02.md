@@ -31,3 +31,10 @@
 - **O que o agente fez:** transcreveu o PDF para `docs/produto/ai-canvas.md` (proposta de valor, casos de uso, dados e contexto, capacidades, segurança e LGPD com RN20–RN22, custo do erro, evals e pendências) e incluiu o link na tabela de documentos do README. Conferiu as referências (HU01, HU02, HU03, HU06, HU12, HU23, HU25, HU26 e seus 8 critérios, RN01, RN18, RN20–RN22, PD09, PD10, PD12, PA07) contra a especificação.
 - **Onde o agente se conteve:** não alterou a especificação nem `hipotese.md`; os itens sem respaldo na especificação seguem marcados como *(proposta)*. A pasta `/evals/` não foi criada.
 - **Pendente com a PO:** reconhecimento obrigatório pelo número de WhatsApp (RN22), metas dos evals e métricas do assistente.
+
+## 08/12/2026 · Resolução das pendências críticas (issue #9)
+
+- **Pedido:** o Tech Lead pediu para trabalhar a issue #9: fechar PD04 e tratar PD05, PD06 e PD09, que bloqueiam o CP03 e a modelagem de dados.
+- **O que o agente fez:** registrou na especificação a decisão do Tech Lead para a PD04 (verificação a cada 30 minutos; agendamento com menos de 24 horas recebe o lembrete na primeira verificação) em RN07, HU21 e na tabela de pendências. Redigiu propostas para PD05, PD06 e PD09 e as refletiu em HU06, HU07, HU14 e HU18, marcadas como *(proposta)*. Incluiu a linha no histórico de reuniões.
+- **Onde o agente se conteve:** PD05, PD06 e PD09 ficam como "Proposta, aguarda PO", não "Resolvida", porque dependem da clínica, do Jurídico e do DPO. Não listou procedimentos invasivos nem redigiu o texto final do termo LGPD. A necessidade de login para o paciente agendar segue aberta.
+- **Pendente com a PO / Jurídico / DPO:** validar as perguntas obrigatórias da anamnese, a lista de procedimentos invasivos e o bloqueio por falta de contrato, os campos obrigatórios do cadastro e o texto do termo.
