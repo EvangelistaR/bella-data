@@ -1,0 +1,28 @@
+name: Limit open PRs
+
+# Limite do AGENTS.md: no máximo 2 PRs abertos ao mesmo tempo.
+# Usa pull_request_target só para ler a lista de PRs; nunca faz checkout do código do PR.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  limit-open-prs:
+    name: limit-open-prs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when more than 2 PRs are open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MAX_OPEN_PRS: "2"
+        run: |
+          open=$(gh pr list --state open --limit 100 --json number --jq 'length')
+          echo "PRs abertos: $open (máximo: $MAX_OPEN_PRS)"
+          if [ "$open" -gt "$MAX_OPEN_PRS" ]; then
+            echo "::error::Há $open PRs abertos; o limite é $MAX_OPEN_PRS. Feche ou faça merge de um antes de continuar."
+            exit 1
+          fi
