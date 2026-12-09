@@ -32,6 +32,14 @@
 - **Onde o agente se conteve:** não alterou a especificação nem `hipotese.md`; os itens sem respaldo na especificação seguem marcados como *(proposta)*. A pasta `/evals/` não foi criada.
 - **Pendente com a PO:** reconhecimento obrigatório pelo número de WhatsApp (RN22), metas dos evals e métricas do assistente.
 
+## 02/12/2026 · Priorização MoSCoW (issue #8)
+
+- **Pedido:** criar a matriz MoSCoW das 26 HUs e bloquear no `AGENTS.md` os itens Won't Have.
+- **O que o agente fez:** criou `docs/produto/moscow.md` e atualizou o `AGENTS.md` para v2 (matriz na fonte da verdade, bloqueio dos Won't Have e ordem de prioridade).
+- **Intervenção do POD:** HU01 e HU02 confirmadas como Must; HU12 e HU15 passaram para Must (a issue previa Should e Could); HU23 passou para Could. As PDs ficaram sem alteração, para verificação posterior.
+- **Como foi validado:** conferência de que as 26 HUs aparecem na matriz e de que PA01 a PA18 estão em Won't Have. O bloqueio é uma regra escrita no harness; não há verificação automática.
+- **Pendente:** com a HU23 em Could, a resposta ao lembrete pode ficar fora do MVP, o que afeta a situação da confirmação em HU12, HU24 e HU26.
+
 ## 08/12/2026 · Resolução das pendências críticas (issue #9)
 
 - **Pedido:** o Tech Lead pediu para trabalhar a issue #9: fechar PD04 e tratar PD05, PD06 e PD09, que bloqueiam o CP03 e a modelagem de dados.

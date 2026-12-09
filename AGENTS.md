@@ -1,4 +1,4 @@
-# AGENTS.md · v1
+# AGENTS.md · v2
 
 Harness do agente deste repositório. Vale para qualquer ferramenta (Claude Code, Copilot, Cursor, Kiro). Evolui a cada checkpoint; registre as mudanças no fim do arquivo.
 
@@ -10,6 +10,7 @@ PWA para clínicas de estética: agenda sem marcação duplicada, lembretes 24h 
 
 1. [docs/specs/especificacao-funcional.md](docs/specs/especificacao-funcional.md): histórias (HU), regras (RN), critérios de aceite, pendências (PD).
 1. [docs/produto/PRD.md](docs/produto/PRD.md): visão, público, requisitos e métricas.
+1. [docs/produto/moscow.md](docs/produto/moscow.md): prioridade das HUs e itens fora do MVP.
 1. `docs/adr/`: decisões técnicas (a partir do checkpoint 03).
 1. `architecture/`: C1 e C2 em LikeC4 (a partir do checkpoint 04).
 
@@ -44,6 +45,8 @@ Não adicione framework, biblioteca ou serviço sem ADR aprovado pelo Tech Lead.
 - **Testes como contrato:** cada critério Dado/Quando/Então vira teste; o nome do teste cita a HU de origem.
 - **Rastreabilidade:** história → critério → PR → teste. Teste sem HU de origem não entra.
 - **Fora do escopo:** itens de "Não contempla" e pontos em aberto (PA) não são implementados no MVP.
+- **Won't Have bloqueado:** tudo o que está em "Won't Have" no [moscow.md](docs/produto/moscow.md) é proibido no MVP: sem código, migração, teste, dependência ou preparação antecipada. Se um pedido cair nessa lista, recuse, cite o item (ex.: `PA02`) e peça a decisão ao Product Owner; só volte a ele depois que a especificação e o `moscow.md` forem atualizados.
+- **Prioridade:** implemente as HUs Must Have antes das Should Have, e estas antes das Could Have.
 - **Pendências:** comportamento que depende de uma PD aberta fica bloqueado; sinalize no PR, não escolha sozinho.
 - **Idioma:** documentação e mensagens ao usuário em português; código e identificadores em inglês.
 
@@ -72,3 +75,4 @@ Ver a tabela de estrutura no [README.md](README.md).
 |--|--|--|
 | v0 | 01 | Versão inicial: fonte da verdade, regras, segurança e limites. Stack a definir. |
 | v1 | 03 | Stack definida conforme ADR 0001 (Rails 8, Hotwire, PostgreSQL, Solid Queue, RSpec, Bullet, RuboCop). Pendências de ADR listadas. |
+| v2 | 02 | Matriz MoSCoW incluída na fonte da verdade; itens Won't Have bloqueados no MVP e ordem de prioridade das HUs (issue #8). |
