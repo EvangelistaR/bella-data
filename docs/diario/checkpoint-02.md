@@ -38,3 +38,10 @@
 - **O que o agente fez:** registrou na especificação a decisão do Tech Lead para a PD04 (verificação a cada 30 minutos; agendamento com menos de 24 horas recebe o lembrete na primeira verificação) em RN07, HU21 e na tabela de pendências. Redigiu propostas para PD05, PD06 e PD09 e as refletiu em HU06, HU07, HU14 e HU18, marcadas como *(proposta)*. Incluiu a linha no histórico de reuniões.
 - **Onde o agente se conteve:** PD05, PD06 e PD09 ficam como "Proposta, aguarda PO", não "Resolvida", porque dependem da clínica, do Jurídico e do DPO. Não listou procedimentos invasivos nem redigiu o texto final do termo LGPD. A necessidade de login para o paciente agendar segue aberta.
 - **Pendente com a PO / Jurídico / DPO:** validar as perguntas obrigatórias da anamnese, a lista de procedimentos invasivos e o bloqueio por falta de contrato, os campos obrigatórios do cadastro e o texto do termo.
+
+## 08/12/2026 · Anamnese personalizada (issue #9, PD05)
+
+- **Pedido:** o Tech Lead informou que a anamnese será personalizada por clínica, com CRUD feito pelo administrador, no lugar do formulário fixo.
+- **O que o agente fez:** apontou que isso contraria a RN10 e o escopo (PA01 em "Não contempla"). A pedido do Tech Lead, registrou como **proposta**: HU27 (CRUD de modelos), RN23 (só o administrador; campos de texto, escolha e sim/não), RN24 (modelo versionado; anamnese preenchida não muda), e ajustou RN10, HU14, escopo, perfil do administrador, PD05 e PA01.
+- **Onde o agente se conteve:** não tratou como decisão da PO; PD05 segue "Proposta, aguarda PO". Assinatura e marcações anatômicas ficam em PA01. Modelo único ou por procedimento, e modelo inicial para a clínica, ficaram em aberto. A proposta anterior de 6 campos obrigatórios fixos foi retirada.
+- **Pendente com a PO:** confirmar a mudança de escopo e as duas questões em aberto.
