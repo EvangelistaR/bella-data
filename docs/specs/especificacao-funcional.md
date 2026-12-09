@@ -24,7 +24,7 @@ Entregar uma plataforma web instalável (*PWA*) para clínicas de estética que 
 - Agenda independente por profissional, com reserva temporária de 5 minutos do horário selecionado até a confirmação.
 - Agendamento pelo próprio paciente e pela recepção.
 - Painel do profissional com a grade diária.
-- Modelos de anamnese personalizados pela clínica, mantidos pelo administrador, com exportação em PDF (proposta; ver PD05).
+- Modelos de anamnese personalizados pela clínica, com campos por procedimento, mantidos pelo administrador, com exportação em PDF (proposta; ver PD05).
 - Histórico individual do paciente com envio simples de fotos "Antes" e "Depois".
 - Gerador de contratos parametrizável para procedimentos invasivos, com assinatura por *touchscreen* no dispositivo do atendimento.
 - Lembrete automático por WhatsApp (com pedido de confirmação) e por e-mail com anexo de calendário, 24 horas antes do atendimento.
@@ -33,7 +33,7 @@ Entregar uma plataforma web instalável (*PWA*) para clínicas de estética que 
 
 **Não contempla (entregas futuras, previstas na proposta)**
 - Visões semanal e mensal da grade do profissional (PA11).
-- Campos de assinatura e marcações anatômicas nos modelos de anamnese, modelos específicos por procedimento e importação de documentos legados (PA01).
+- Campos de assinatura e marcações anatômicas nos modelos de anamnese e importação de documentos legados (PA01).
 - Anamnese prévia e contrato enviados por link ao paciente após o agendamento (PA08, PA15).
 - Assinatura remota de contrato por link no e-mail ou no WhatsApp (PA16).
 - Registro de produtos, marcas, lotes e insumos aplicados e observações do profissional por sessão (PA12).
@@ -139,7 +139,7 @@ flowchart LR
 | RN07 | O lembrete é enviado por WhatsApp e por e-mail 24 horas antes do atendimento. Os atendimentos das próximas 24 horas são verificados a cada 30 minutos, então o envio ocorre até 30 minutos depois de completar 24 horas de antecedência. Agendamento feito com menos de 24 horas de antecedência recebe o lembrete uma única vez, na primeira verificação após a confirmação. | Descrição do projeto, MVP e proposta; Tech Lead 08/12/2026 (PD04) |
 | RN08 | O lembrete por WhatsApp solicita a confirmação do horário, com as opções "Sim" e "Não". | MVP e proposta |
 | RN09 | O e-mail de lembrete traz anexo de calendário compatível com Google Agenda e Apple Calendar. | MVP |
-| RN10 | A anamnese usa o modelo personalizado da clínica, exportável em PDF. Antes, o MVP previa formulários fixos. | MVP; proposta do Tech Lead 08/12/2026 (PD05) |
+| RN10 | A anamnese usa o modelo da clínica correspondente ao procedimento do atendimento, exportável em PDF. Antes, o MVP previa formulários fixos. | MVP; proposta do Tech Lead 08/12/2026 (PD05) |
 | RN11 | As fotos do paciente são classificadas como "Antes" ou "Depois" e ficam no histórico individual do paciente. | MVP |
 | RN12 | Procedimentos invasivos têm contrato gerado a partir de modelo parametrizável e assinado digitalmente pelo paciente. Quais procedimentos são invasivos é definido pela clínica e pelo Jurídico (ver PD06). | Descrição do projeto e MVP |
 | RN13 | Contrato ou termo assinado não pode ser alterado nem excluído; fica vinculado ao perfil do paciente em PDF não editável. | Descrição do projeto e proposta |
@@ -154,6 +154,7 @@ flowchart LR
 | RN22 | O assistente é usado apenas pelo perfil Profissional, sobre a própria agenda e os próprios clientes, e o reconhece pelo número de WhatsApp ou pelo nome cadastrado. Recepção e administrador consultam pelo sistema. | PO 17/11/2026 (PD12, PD14) |
 | RN23 | Os modelos de anamnese são criados, editados e removidos apenas pelo administrador da clínica. Os campos do modelo são de texto, escolha ou sim/não, cada um obrigatório ou opcional (proposta; ver PD05). | Proposta do Tech Lead 08/12/2026 (PD05) |
 | RN24 | Editar um modelo de anamnese cria nova versão. A anamnese já preenchida mantém a versão em que foi preenchida e não muda (proposta; ver PD05). | Proposta do Tech Lead 08/12/2026 (PD05) |
+| RN25 | Cada procedimento tem o seu modelo de anamnese, com a própria lista de campos (por exemplo, limpeza de pele e botox podem ter perguntas diferentes). O mesmo modelo pode ser usado por mais de um procedimento (proposta; ver PD05). | Proposta do Tech Lead 08/12/2026 (PD05) |
 
 
 # Histórias de usuário
@@ -176,13 +177,14 @@ flowchart LR
 
 **Como** administrador da clínica, **quero** cadastrar os procedimentos oferecidos, com duração e indicação de invasivo, **para** que possam ser agendados e, quando invasivos, exijam contrato.
 
-**Regras relacionadas:** RN12, RN16
+**Regras relacionadas:** RN12, RN16, RN25
 
 **Critérios de aceite**
 1. **Dado** um procedimento cadastrado, **quando** o paciente for agendar, **então** o procedimento aparece entre as opções.
 1. **Dado** um procedimento com duração de 60 minutos, **quando** o paciente o escolher, **então** só são oferecidos horários com 60 minutos livres seguidos na grade do profissional.
 1. **Dado** um procedimento sem duração informada, **quando** o administrador tentar salvar, **então** a gravação é bloqueada e o campo é indicado.
 1. **Dado** um procedimento marcado como invasivo, **quando** for realizado um atendimento com ele, **então** o sistema indica que é necessário contrato.
+1. **Dado** um procedimento cadastrado, **quando** o administrador o salvar, **então** pode indicar o modelo de anamnese dele (proposta; ver PD05).
 1. **Dado** um usuário sem o perfil de administrador, **quando** acessar o cadastro de procedimentos, **então** a ação não é exibida.
 
 ### HU03 - Gerenciar usuários e perfis de acesso
@@ -213,10 +215,12 @@ flowchart LR
 
 **Como** administrador da clínica, **quero** criar e editar os modelos de anamnese conforme a necessidade da clínica, **para** coletar as informações de saúde que o meu atendimento exige.
 
-**Regras relacionadas:** RN10, RN14, RN23, RN24
+**Regras relacionadas:** RN10, RN14, RN23, RN24, RN25
 
 **Critérios de aceite**
-1. **Dado** um administrador, **quando** criar um modelo com campos de texto, escolha ou sim/não, **então** o modelo fica disponível para o profissional preencher.
+1. **Dado** um administrador, **quando** criar um modelo com campos de texto, escolha ou sim/não, **então** o modelo fica disponível para ser associado a procedimentos.
+1. **Dado** um modelo de anamnese, **quando** o administrador o associar a um procedimento, **então** o profissional o vê ao abrir a anamnese de um atendimento com esse procedimento (RN25).
+1. **Dado** um modelo associado a mais de um procedimento, **quando** o profissional abrir a anamnese de qualquer um deles, **então** o mesmo modelo é exibido.
 1. **Dado** um campo marcado como obrigatório, **quando** o profissional salvar a anamnese sem preenchê-lo, **então** a gravação é bloqueada (HU14).
 1. **Dado** um modelo editado, **quando** já existirem anamneses preenchidas com a versão anterior, **então** elas permanecem como foram preenchidas (RN24).
 1. **Dado** um modelo sem nenhum campo, **quando** o administrador tentar salvá-lo, **então** a gravação é bloqueada.
@@ -346,10 +350,11 @@ flowchart LR
 
 **Como** profissional, **quero** preencher a anamnese do paciente no modelo da clínica, **para** registrar as informações de saúde antes do procedimento.
 
-**Regras relacionadas:** RN10, RN14, RN24
+**Regras relacionadas:** RN10, RN14, RN24, RN25
 
 **Critérios de aceite**
-1. **Dado** um paciente em atendimento, **quando** o profissional abrir a anamnese, **então** é exibido o modelo de anamnese vigente da clínica (proposta; ver PD05).
+1. **Dado** um paciente em atendimento, **quando** o profissional abrir a anamnese, **então** é exibido o modelo de anamnese do procedimento do atendimento, na versão vigente (proposta; ver PD05).
+1. **Dado** um procedimento sem modelo de anamnese, **quando** o profissional abrir a anamnese, **então** é avisado de que falta o modelo (proposta; ver PD05).
 1. **Dado** um campo obrigatório não preenchido, **quando** o profissional salvar, **então** a gravação é bloqueada e o campo é indicado.
 1. **Dado** uma anamnese salva, **quando** o histórico do paciente for consultado, **então** ela aparece com data e profissional responsável.
 1. **Dado** um usuário com perfil de recepção, **quando** tentar acessar a anamnese, **então** o conteúdo não é exibido (proposta).
@@ -501,7 +506,7 @@ flowchart LR
 | PD02 | Política de cancelamento e remarcação: se é permitido pelo aplicativo, antecedência mínima e limite de remarcações. | HU13 | Clínica | Aberta |
 | PD03 | O que fazer quando o paciente responde "Não" ou não responde ao lembrete: liberar o horário, avisar a recepção, prazo. As opções "Sim" e "Não" estão definidas na proposta (RN08). | HU23, HU24 | Clínica | Aberta |
 | PD04 | ~~Tolerância do envio "24 horas antes".~~ O Tech Lead definiu (08/12/2026): verificação a cada 30 minutos; agendamento com menos de 24 horas de antecedência recebe o lembrete na primeira verificação após a confirmação (RN07). | RN07, HU21, HU22 | Clínica / Tech Lead | Resolvida |
-| PD05 | Modelo de anamnese. **Proposta (Tech Lead, 08/12/2026):** a anamnese é personalizada por clínica, com CRUD de modelos feito pelo administrador (HU27, RN23, RN24); campos de texto, escolha e sim/não, obrigatórios ou opcionais; modelo versionado. Substitui a proposta anterior de formulário fixo e **contraria o escopo original (RN10 fixa, PA01)**: a PO precisa confirmar a mudança. Em aberto: modelo único ou por procedimento, e se a clínica recebe um modelo inicial. | HU14, HU15, HU27 | Clínica / PO | Proposta, aguarda PO |
+| PD05 | Modelo de anamnese. **Proposta (Tech Lead, 08/12/2026):** a anamnese é personalizada por clínica e por procedimento, com CRUD de modelos feito pelo administrador (HU27, RN23 a RN25); campos de texto, escolha e sim/não, obrigatórios ou opcionais; modelo versionado; um modelo pode servir a vários procedimentos. Substitui a proposta anterior de formulário fixo e **contraria o escopo original (RN10 fixa, PA01)**: a PO precisa confirmar a mudança. Em aberto: se a clínica recebe modelos iniciais; como fica um atendimento com mais de um procedimento; se a anamnese é refeita a cada procedimento ou reaproveitada. | HU02, HU14, HU15, HU27 | Clínica / PO | Proposta, aguarda PO |
 | PD06 | Quais procedimentos são invasivos e se a falta de contrato assinado bloqueia o procedimento ou apenas alerta. **Proposta:** cada procedimento tem a marcação "invasivo", definida pela clínica e pelo Jurídico (a lista ainda falta); a falta de contrato assinado **bloqueia** o registro do procedimento como realizado. | RN12, HU02, HU18 | Clínica / Jurídico | Proposta, aguarda PO |
 | PD07 | ~~Campos variáveis dos contratos.~~ A proposta define nome do paciente, CPF, procedimento, valor, data e riscos (RN19). Falta o texto-base de cada modelo. | HU04, HU18 | Jurídico | Resolvida em parte |
 | PD08 | Requisitos de validade jurídica da assinatura por *touchscreen*: identificação do signatário, evidências guardadas, envio de cópia ao paciente. | HU19 | Jurídico | Aberta |
@@ -517,7 +522,7 @@ flowchart LR
 ---
 | ID | Ponto | Observação |
 |--|--|--|
-| PA01 | Campos de assinatura e marcações anatômicas nos modelos de anamnese, modelos reutilizáveis por procedimento e importação de documentos legados. O construtor básico de modelos (texto, escolha e sim/não) está proposto no MVP (PD05, HU27). | Entrega futura (proposta). |
+| PA01 | Campos de assinatura e marcações anatômicas nos modelos de anamnese e importação de documentos legados. O construtor básico de modelos por procedimento (texto, escolha e sim/não) está proposto no MVP (PD05, HU27). | Entrega futura (proposta). |
 | PA02 | Comparador visual das fotos de evolução, lado a lado ou com controle deslizante. | Entrega futura (proposta). |
 | PA03 | Notificações *push* nativas para paciente e profissional. | Entrega futura (proposta). |
 | PA04 | Botão "Adicionar à minha agenda" (Google Calendar / Apple Calendar) além do anexo de calendário. | Entrega futura (proposta). |
@@ -548,3 +553,4 @@ flowchart LR
 | 18/11/2026 | Assistente de IA no WhatsApp | PO | Situação da confirmação incluída nas respostas do assistente (RN21). |
 | 08/12/2026 | Resolução de pendências (issue #9) | Tech Lead | PD04 resolvida: verificação a cada 30 minutos e lembrete na primeira verificação para agendamentos com menos de 24 horas (RN07). PD05, PD06 e PD09 receberam proposta e aguardam validação da PO, do Jurídico e do DPO. |
 | 08/12/2026 | Anamnese personalizada (issue #9) | Tech Lead | Proposta: modelos de anamnese personalizados pela clínica, com CRUD do administrador e versionamento (HU27, RN23, RN24), no lugar do formulário fixo. Aguarda confirmação da PO, pois altera RN10 e o escopo (PA01). |
+| 08/12/2026 | Anamnese por procedimento (issue #9) | Tech Lead | Proposta: cada procedimento tem seu modelo de anamnese, reutilizável entre procedimentos (RN25, HU02, HU14, HU27). Aguarda confirmação da PO. |

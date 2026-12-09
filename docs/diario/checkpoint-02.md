@@ -45,3 +45,9 @@
 - **O que o agente fez:** apontou que isso contraria a RN10 e o escopo (PA01 em "Não contempla"). A pedido do Tech Lead, registrou como **proposta**: HU27 (CRUD de modelos), RN23 (só o administrador; campos de texto, escolha e sim/não), RN24 (modelo versionado; anamnese preenchida não muda), e ajustou RN10, HU14, escopo, perfil do administrador, PD05 e PA01.
 - **Onde o agente se conteve:** não tratou como decisão da PO; PD05 segue "Proposta, aguarda PO". Assinatura e marcações anatômicas ficam em PA01. Modelo único ou por procedimento, e modelo inicial para a clínica, ficaram em aberto. A proposta anterior de 6 campos obrigatórios fixos foi retirada.
 - **Pendente com a PO:** confirmar a mudança de escopo e as duas questões em aberto.
+
+## 08/12/2026 · Anamnese por procedimento (issue #9, PD05)
+
+- **Pedido:** o Tech Lead esclareceu que a lista de campos da anamnese depende do procedimento (limpeza de pele e botox não têm as mesmas perguntas).
+- **O que o agente fez:** criou RN25 (modelo por procedimento, reutilizável entre procedimentos) e ajustou HU02, HU14, HU27, RN10, escopo, PD05 e PA01. Acrescentou, como proposta, o aviso quando o procedimento não tem modelo, por analogia com o contrato (HU18).
+- **Onde o agente se conteve:** segue "Proposta, aguarda PO". Ficaram em aberto os modelos iniciais, o atendimento com mais de um procedimento e o reaproveitamento da anamnese entre procedimentos.
