@@ -39,3 +39,23 @@
 - **Intervenção do POD:** HU01 e HU02 confirmadas como Must; HU12 e HU15 passaram para Must (a issue previa Should e Could); HU23 passou para Could. As PDs ficaram sem alteração, para verificação posterior.
 - **Como foi validado:** conferência de que as 26 HUs aparecem na matriz e de que PA01 a PA18 estão em Won't Have. O bloqueio é uma regra escrita no harness; não há verificação automática.
 - **Pendente:** com a HU23 em Could, a resposta ao lembrete pode ficar fora do MVP, o que afeta a situação da confirmação em HU12, HU24 e HU26.
+
+## 08/12/2026 · Resolução das pendências críticas (issue #9)
+
+- **Pedido:** o Tech Lead pediu para trabalhar a issue #9: fechar PD04 e tratar PD05, PD06 e PD09, que bloqueiam o CP03 e a modelagem de dados.
+- **O que o agente fez:** registrou na especificação a decisão do Tech Lead para a PD04 (verificação a cada 30 minutos; agendamento com menos de 24 horas recebe o lembrete na primeira verificação) em RN07, HU21 e na tabela de pendências. Redigiu propostas para PD05, PD06 e PD09 e as refletiu em HU06, HU07, HU14 e HU18, marcadas como *(proposta)*. Incluiu a linha no histórico de reuniões.
+- **Onde o agente se conteve:** PD05, PD06 e PD09 ficam como "Proposta, aguarda PO", não "Resolvida", porque dependem da clínica, do Jurídico e do DPO. Não listou procedimentos invasivos nem redigiu o texto final do termo LGPD. A necessidade de login para o paciente agendar segue aberta.
+- **Pendente com a PO / Jurídico / DPO:** validar as perguntas obrigatórias da anamnese, a lista de procedimentos invasivos e o bloqueio por falta de contrato, os campos obrigatórios do cadastro e o texto do termo.
+
+## 08/12/2026 · Anamnese personalizada (issue #9, PD05)
+
+- **Pedido:** o Tech Lead informou que a anamnese será personalizada por clínica, com CRUD feito pelo administrador, no lugar do formulário fixo.
+- **O que o agente fez:** apontou que isso contraria a RN10 e o escopo (PA01 em "Não contempla"). A pedido do Tech Lead, registrou como **proposta**: HU27 (CRUD de modelos), RN23 (só o administrador; campos de texto, escolha e sim/não), RN24 (modelo versionado; anamnese preenchida não muda), e ajustou RN10, HU14, escopo, perfil do administrador, PD05 e PA01.
+- **Onde o agente se conteve:** não tratou como decisão da PO; PD05 segue "Proposta, aguarda PO". Assinatura e marcações anatômicas ficam em PA01. Modelo único ou por procedimento, e modelo inicial para a clínica, ficaram em aberto. A proposta anterior de 6 campos obrigatórios fixos foi retirada.
+- **Pendente com a PO:** confirmar a mudança de escopo e as duas questões em aberto.
+
+## 08/12/2026 · Anamnese por procedimento (issue #9, PD05)
+
+- **Pedido:** o Tech Lead esclareceu que a lista de campos da anamnese depende do procedimento (limpeza de pele e botox não têm as mesmas perguntas).
+- **O que o agente fez:** criou RN25 (modelo por procedimento, reutilizável entre procedimentos) e ajustou HU02, HU14, HU27, RN10, escopo, PD05 e PA01. Acrescentou, como proposta, o aviso quando o procedimento não tem modelo, por analogia com o contrato (HU18).
+- **Onde o agente se conteve:** segue "Proposta, aguarda PO". Ficaram em aberto os modelos iniciais, o atendimento com mais de um procedimento e o reaproveitamento da anamnese entre procedimentos.
