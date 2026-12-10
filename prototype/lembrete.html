@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Lembrete (simulação do WhatsApp)</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body class="phone-bg">
+<main class="app">
+  <div class="topbar" style="justify-content:flex-start;gap:12px"><a class="icon-btn" href="confirmado.html" aria-label="Voltar"><i data-icon="back"></i></a><div><p class="brand" style="font-size:18px;line-height:24px">Clínica Exemplo</p><span class="caption">Simulação do WhatsApp · dados fictícios</span></div></div>
+  <div class="bubble"><p style="margin:0" id="texto"></p><span class="time">24 h antes</span>
+    <div class="reply" id="botoes"><button class="btn btn-primary" id="sim" style="box-shadow:none">Sim</button><button class="btn btn-secondary" id="nao">Não</button></div></div>
+  <div class="bubble out" id="resp" hidden><p style="margin:0" id="resptxt"></p></div>
+  <div class="bubble" id="ret" hidden><p style="margin:0" id="rettxt"></p></div>
+  <a class="btn btn-secondary" href="paciente-horarios.html" id="novo" style="margin-top:24px" hidden>Agendar novo horário</a>
+  <p class="small" style="margin-top:24px">Sem resposta, o agendamento é mantido (RN08).</p>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const a = store.get('agendamento') || { proc: 'limpeza', pro: 'camila', day: new Date(Date.now() + 864e5).toISOString(), slot: '14:00' };
+  const $ = (id) => document.getElementById(id), d = new Date(a.day);
+  $('texto').textContent = `Olá! Lembrete: ${PROCEDURES[a.proc].name} com ${PROFESSIONALS[a.pro].name}, ${d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })} às ${a.slot}. Você confirma presença?`;
+  function answer(yes) {
+    $('botoes').hidden = true; $('resp').hidden = false; $('ret').hidden = false;
+    $('resptxt').textContent = yes ? 'Sim' : 'Não';
+    if (yes) { $('rettxt').textContent = 'Presença confirmada. Esperamos você!'; store.set('agendamento', { ...a, status: 'Presença confirmada' }); }
+    else {
+      $('rettxt').textContent = 'Agendamento cancelado. O horário voltou a ficar disponível.'; $('novo').hidden = false;
+      store.set('booked', (store.get('booked') || []).filter((k) => k !== a.key)); store.set('agendamento', { ...a, status: 'Desistiu' }); // RN06/RN08
+    }
+  }
+  $('sim').onclick = () => answer(true); $('nao').onclick = () => answer(false);
+</script>
+</body>
+</html>
