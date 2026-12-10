@@ -24,6 +24,6 @@ A regra 01 do bootcamp exige **IA como parte da proposta de valor**.
 
 **Decisão do POD (16/11/2026):** a IA do produto é um **assistente no WhatsApp para os profissionais da clínica**, que responde a perguntas sobre a agenda do dia, os clientes e os procedimentos. A previsão do risco de falta, proposta no checkpoint 01, foi **descartada**.
 
-> Acreditamos que **um assistente de IA no WhatsApp que responde aos profissionais sobre a agenda do dia, os clientes e os procedimentos**, para profissionais de clínicas de estética, vai gerar menos tempo gasto procurando informação entre um atendimento e outro. Saberemos que é verdade quando *(métrica e meta a definir no AI Canvas)*.
+> Acreditamos que **um assistente de IA no WhatsApp que responde aos profissionais sobre a agenda do dia, os clientes e os procedimentos**, para profissionais de clínicas de estética, vai gerar menos tempo gasto procurando informação entre um atendimento e outro. Saberemos que é verdade quando *(metas técnicas dos evals aprovadas em [ai-canvas.md](ai-canvas.md); metas numéricas de produto ainda a definir)*.
 
-Definido pela PO em 17/11/2026: só o profissional usa o assistente, reconhecido pelo número ou pelo nome, e as respostas trazem apenas nome do cliente, data, horário, procedimento e situação da confirmação (RN20 a RN22 da [especificação funcional](../specs/especificacao-funcional.md)).
+Definido pela PO em 17/11/2026 e atualizado em 09/12/2026: só o profissional usa o assistente, reconhecido obrigatoriamente pelo número de WhatsApp vinculado ao seu cadastro, e as respostas trazem apenas nome do cliente, data, horário, procedimento e situação da confirmação (RN20 a RN22 da [especificação funcional](../specs/especificacao-funcional.md)).
