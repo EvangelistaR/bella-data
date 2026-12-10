@@ -29,7 +29,7 @@ Entregar uma plataforma web instalável (*PWA*) para clínicas de estética que 
 - Gerador de contratos parametrizável para procedimentos invasivos, com assinatura por *touchscreen* no dispositivo do atendimento.
 - Lembrete automático por WhatsApp (com pedido de confirmação) e por e-mail com anexo de calendário, 24 horas antes do atendimento.
 - Controle de acesso por perfil e proteção de dados sensíveis conforme a LGPD.
-- Assistente de IA no WhatsApp para o profissional consultar a agenda do dia, clientes e procedimentos (proposta).
+- Assistente de IA no WhatsApp para o profissional consultar a agenda do dia, clientes e procedimentos.
 
 **Não contempla (entregas futuras, previstas na proposta)**
 - Visões semanal e mensal da grade do profissional (PA11).
@@ -491,7 +491,7 @@ flowchart LR
 1. **Dado** um lembrete recebido, **quando** o paciente responder "Não", **então** o agendamento é cancelado e o horário volta a ficar livre para todos (RN06, RN08).
 1. **Dado** um lembrete sem resposta do paciente, **quando** chegar o momento do atendimento, **então** o agendamento é mantido (RN08).
 
-### HU24 - Acompanhar as confirmações (proposta)
+### HU24 - Acompanhar as confirmações
 
 **Como** recepção, **quero** ver a situação de confirmação dos agendamentos do dia seguinte, **para** contatar quem não respondeu e reaproveitar horários.
 
@@ -505,7 +505,7 @@ flowchart LR
 
 ## Assistente de IA no WhatsApp
 
-### HU26 - Consultar agenda, clientes e procedimentos pelo WhatsApp (proposta)
+### HU26 - Consultar agenda, clientes e procedimentos pelo WhatsApp
 
 **Como** profissional, **quero** perguntar pelo WhatsApp sobre a minha agenda do dia, meus clientes e os procedimentos, **para** ter a informação entre um atendimento e outro sem abrir o sistema.
 

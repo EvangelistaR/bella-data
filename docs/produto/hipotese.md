@@ -9,9 +9,9 @@
 
 | Métrica | Como se calcula | Linha de base | Meta |
 |--|--|--|--|
-| Taxa de faltas (métrica principal) | Atendimentos sem comparecimento ÷ atendimentos agendados, por mês | *levantar no discovery* | *definir no checkpoint 02* |
+| Taxa de faltas (métrica principal) | Atendimentos sem comparecimento ÷ atendimentos agendados, por mês | *levantar no discovery* | ≤ 8% (ou queda relativa de 35% a 40% sobre a linha de base da clínica) |
 | Marcações duplicadas | Horários do mesmo profissional com mais de um agendamento confirmado | *levantar no discovery* | 0 |
-| Confirmação pelo lembrete | Lembretes respondidos com "Sim" ÷ lembretes enviados | — | *definir no checkpoint 02* |
+| Confirmação pelo lembrete | Lembretes respondidos com "Sim" ÷ lembretes enviados | — | ≥ 60% a 65% |
 
 ## Como testar
 
