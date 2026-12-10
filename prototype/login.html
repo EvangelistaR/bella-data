@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Entrar</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <p class="brand">BellaData</p>
+  <div style="margin:40px 0 24px">
+    <p class="eyebrow">Bem-vinda de volta</p>
+    <h1 class="screen">Acesse sua conta</h1>
+    <p class="body" style="margin:0">Entre para reservar horários e receber os lembretes dos seus atendimentos.</p>
+  </div>
+  <form id="login" novalidate>
+    <label class="field"><span class="label">E-mail</span>
+      <span class="control"><i data-icon="mail"></i><input id="email" type="email" placeholder="seu@email.com" autocomplete="email" required></span>
+      <span class="hint" id="email-hint">Use o e-mail do seu cadastro.</span></label>
+    <label class="field"><span class="label">Senha</span>
+      <span class="control"><i data-icon="lock"></i><input id="senha" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+      <button type="button" class="icon-btn" id="toggle" aria-label="Mostrar senha" style="width:32px;height:32px;background:transparent"><i data-icon="eye"></i></button></span>
+      <span class="hint" id="senha-hint"></span></label>
+    <button class="btn btn-primary" type="submit" style="margin-top:8px">Entrar <i data-icon="arrow"></i></button>
+  </form>
+  <p class="small" style="margin-top:24px">Ainda não tem acesso? <a href="cadastro.html">Criar conta</a></p>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const f = document.getElementById('login'), email = document.getElementById('email'), senha = document.getElementById('senha');
+  document.getElementById('toggle').onclick = (e) => {
+    const show = senha.type === 'password'; senha.type = show ? 'text' : 'password';
+    e.currentTarget.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+  };
+  function mark(input, hintId, msg, base) {
+    const field = input.closest('.field'); field.classList.toggle('has-error', !!msg);
+    document.getElementById(hintId).textContent = msg || base;
+  }
+  f.onsubmit = (e) => {
+    e.preventDefault();
+    const okEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim());
+    mark(email, 'email-hint', okEmail ? '' : 'Informe um e-mail válido, como nome@email.com.', 'Use o e-mail do seu cadastro.');
+    mark(senha, 'senha-hint', senha.value ? '' : 'Digite sua senha para entrar.', '');
+    if (okEmail && senha.value) { store.set('user', { name: 'Paciente Exemplo', email: email.value.trim() }); location.href = 'paciente-horarios.html'; }
+  };
+</script>
+</body>
+</html>

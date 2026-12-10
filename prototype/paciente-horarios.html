@@ -1,77 +1,91 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Escolher horário · BellaData</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Agendar</title>
+<link rel="stylesheet" href="assets/bella.css">
 </head>
 <body>
-<div class="app">
-  <header class="topbar"><h1>Agendar</h1><a href="index.html">Mapa</a></header>
-  <main>
-    <span class="hu">HU08 · Consultar horários disponíveis</span>
+<main class="app">
+  <header class="hero">
+    <div class="topbar"><p class="brand">BellaData</p><span class="avatar online" id="av">PE</span></div>
+    <p class="eyebrow">Agendamento</p>
+    <h1 class="screen">Escolha seu horário</h1>
+    <p class="small">Procedimento, profissional e horário.</p>
+  </header>
 
-    <h2>1. O que você quer fazer?</h2>
-    <label class="field">
-      <span>Procedimento</span>
-      <select id="procedimento">
-        <option value="">Selecione</option>
-        <option value="limpeza">Limpeza de pele (60 min)</option>
-        <option value="peeling">Peeling (45 min)</option>
-      </select>
-    </label>
+  <label class="field"><span class="label">Procedimento</span>
+    <select class="select" id="proc"><option value="">Selecione o procedimento</option></select></label>
+  <div class="field"><span class="label" id="pro-label">Profissional</span>
+    <div class="chips" id="pros" role="group" aria-labelledby="pro-label"></div>
+    <span class="hint" id="pro-hint">Escolha o procedimento para ver os profissionais habilitados.</span></div>
 
-    <label class="field">
-      <span>Profissional</span>
-      <select id="profissional" disabled>
-        <option value="">Escolha o procedimento primeiro</option>
-      </select>
-    </label>
+  <div id="agenda" hidden>
+    <span class="label" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Dia</span>
+    <div class="chips" id="days" role="group" aria-label="Dia"></div>
+    <span class="label" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Horários livres <span class="small" id="dur"></span></span>
+    <div class="slots" id="slots" role="group" aria-label="Horários"></div>
+  </div>
+  <div class="empty" id="vazio"><i data-icon="search"></i><p class="title">Nenhum horário para mostrar</p><p class="small" style="margin:0">Escolha um procedimento e um profissional.</p></div>
 
-    <h2>2. Horários livres</h2>
-    <p id="aviso" class="notice">Escolha um procedimento e um profissional para ver os horários.</p>
-    <ul id="slots" class="slots" hidden aria-label="Horários livres"></ul>
-
-    <p class="footnote">Horários reservados por outra pessoa ou bloqueados aparecem indisponíveis (RN02, RN18). A lista de profissionais só traz quem realiza o procedimento (RN17, RN32). Dados fictícios.</p>
-  </main>
-</div>
+  <div class="notice error" id="perdeu" hidden><span class="badge"><i data-icon="clock"></i></span><p><span class="title">Este horário não está mais disponível</span><br><span class="small">Outra pessoa reservou antes. Escolha outro horário.</span></p></div>
+  <button class="btn btn-primary" id="seguir" disabled style="margin-top:8px">Reservar horário <i data-icon="arrow"></i></button>
+</main>
+<script src="assets/bella.js"></script>
 <script>
-  // Dados fictícios apenas para ilustrar o fluxo.
-  var profissionais = {
-    limpeza: ['Ana Exemplo', 'Bia Exemplo'],
-    peeling: ['Bia Exemplo']
-  };
-  var indisponiveis = ['10:00', '14:30'];
-  var horarios = ['09:00', '10:00', '11:00', '13:30', '14:30', '16:00'];
-  var proc = document.getElementById('procedimento');
-  var prof = document.getElementById('profissional');
-  var slots = document.getElementById('slots');
-  var aviso = document.getElementById('aviso');
+  const user = store.get('user');
+  if (!user) location.replace('login.html'); // RN29: login obrigatório para agendar
+  document.getElementById('av').textContent = (user?.name || 'PE').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
-  proc.addEventListener('change', function () {
-    prof.innerHTML = '<option value="">Selecione</option>';
-    (profissionais[proc.value] || []).forEach(function (n) {
-      prof.innerHTML += '<option>' + n + '</option>';
-    });
-    prof.disabled = !proc.value;
-    if (!proc.value) prof.innerHTML = '<option value="">Escolha o procedimento primeiro</option>';
-    render();
-  });
-  prof.addEventListener('change', render);
+  const $ = (id) => document.getElementById(id);
+  let proc = '', pro = '', day = 0, slot = '';
+  const procSel = $('proc');
+  Object.entries(PROCEDURES).forEach(([k, p]) => procSel.add(new Option(`${p.name} · ${p.minutes} min`, k)));
+
+  const busy = BUSY, base = SLOT_BASE;
+  const days = [...Array(5)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
+  const dayLabel = (d) => d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+  const booked = () => store.get('booked') || [];
 
   function render() {
-    var ok = proc.value && prof.value;
-    slots.hidden = !ok;
-    aviso.hidden = !!ok;
-    if (!ok) return;
-    slots.innerHTML = horarios.map(function (h) {
-      var off = indisponiveis.indexOf(h) >= 0;
-      return '<li>' + (off
-        ? '<button class="slot" disabled aria-label="' + h + ', indisponível">' + h + '</button>'
-        : '<a class="slot btn btn--secondary" style="padding:0" href="paciente-reserva.html?h=' + h + '">' + h + '</a>') + '</li>';
-    }).join('');
+    $('pros').innerHTML = ''; // RN32: só profissionais habilitados no procedimento
+    const list = proc ? PROCEDURES[proc].pros : [];
+    list.forEach((k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.setAttribute('aria-pressed', String(pro === k)); b.textContent = PROFESSIONALS[k].name;
+      b.onclick = () => { pro = k; slot = ''; render(); }; $('pros').append(b);
+    });
+    $('pro-hint').textContent = proc ? '' : 'Escolha o procedimento para ver os profissionais habilitados.';
+    const ready = proc && pro; // RN17: sem profissional, sem horários
+    $('agenda').hidden = !ready; $('vazio').hidden = !!ready;
+    if (!ready) { $('seguir').disabled = true; return; }
+    $('dur').textContent = `· duração ${PROCEDURES[proc].minutes} min`;
+    $('days').innerHTML = '';
+    days.forEach((d, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.setAttribute('aria-pressed', String(day === i)); b.textContent = dayLabel(d);
+      b.onclick = () => { day = i; slot = ''; render(); }; $('days').append(b);
+    });
+    $('slots').innerHTML = '';
+    base.forEach((t) => {
+      const key = `${pro}|${days[day].toDateString()}|${t}`;
+      const taken = busy[pro].includes(t) || booked().includes(key);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = t;
+      b.disabled = taken; b.setAttribute('aria-pressed', String(slot === t));
+      if (taken) b.setAttribute('aria-label', `${t}, indisponível`);
+      b.onclick = () => { slot = t; $('perdeu').hidden = true; render(); }; $('slots').append(b);
+    });
+    $('seguir').disabled = !slot;
   }
+  procSel.onchange = () => { proc = procSel.value; pro = ''; slot = ''; render(); };
+  $('seguir').onclick = () => {
+    const key = `${pro}|${days[day].toDateString()}|${slot}`;
+    if (booked().includes(key)) { slot = ''; $('perdeu').hidden = false; render(); return; } // HU09: horário já reservado
+    store.set('reserva', { proc, pro, day: days[day].toISOString(), slot, key, expiresAt: Date.now() + 5 * 60 * 1000 });
+    location.href = 'paciente-reserva.html';
+  };
+  render();
 </script>
 </body>
 </html>

@@ -50,7 +50,7 @@ Não adicione framework, biblioteca ou serviço sem ADR aprovado pelo Tech Lead.
 - **Won't Have bloqueado:** tudo o que está em "Won't Have" no [moscow.md](docs/produto/moscow.md) é proibido no MVP: sem código, migração, teste, dependência ou preparação antecipada. Se um pedido cair nessa lista, recuse, cite o item (ex.: `PA02`) e peça a decisão ao Product Owner; só volte a ele depois que a especificação e o `moscow.md` forem atualizados.
 - **Prioridade:** implemente as HUs Must Have antes das Should Have, e estas antes das Could Have.
 - **Pendências:** comportamento que depende de uma PD aberta fica bloqueado; sinalize no PR, não escolha sozinho.
-- **Interface:** toda tela segue o [ADR 0002](docs/adr/0002-design-system.md): CSS próprio com *design tokens*, sem framework de UI, *mobile first* e acessível (alvo de toque de 44 px, contraste, rótulos). Telas novas partem do [protótipo](prototype/index.html) e citam a HU de origem.
+- **Interface:** toda tela segue o [ADR 0002](docs/adr/0002-design-system.md): design system BellaData em CSS próprio com *design tokens*, sem framework de UI, *mobile first* e acessível (alvo de toque de 44 px, contraste, rótulos). Telas novas partem do [protótipo](prototype/index.html) e citam a HU de origem.
 - **Idioma:** documentação e mensagens ao usuário em português; código e identificadores em inglês.
 
 ## Segurança e LGPD

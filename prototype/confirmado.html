@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Agendamento confirmado</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <p class="brand">BellaData</p>
+  <div style="margin:40px 0 24px">
+    <span class="icon-btn" style="background:var(--action-primary);color:#fff"><i data-icon="check"></i></span>
+    <p class="eyebrow" style="margin-top:24px">Tudo certo</p>
+    <h1 class="screen">Agendamento confirmado</h1>
+    <p class="body" id="msg"></p>
+  </div>
+  <section class="card" id="resumo" aria-label="Resumo"><dl class="summary" style="margin:0">
+    <dt>Profissional</dt><dd id="rpro"></dd><dt>Procedimento</dt><dd id="rproc"></dd><dt>Quando</dt><dd id="rquando"></dd><dt>Situação</dt><dd><span class="tag ok">Agendado</span></dd>
+  </dl></section>
+  <div class="notice"><span class="badge"><i data-icon="mail"></i></span><p><span class="title">Lembrete 24 horas antes</span><br><span class="small">Você receberá por WhatsApp e e-mail, com um pedido de confirmação.</span></p></div>
+  <a class="btn btn-primary" href="lembrete.html">Ver o lembrete <i data-icon="arrow"></i></a>
+  <a class="btn btn-secondary" href="paciente-horarios.html" style="margin-top:12px">Fazer outro agendamento</a>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const a = store.get('agendamento'); if (!a) location.replace('paciente-horarios.html');
+  const $ = (id) => document.getElementById(id), d = new Date(a.day);
+  $('msg').textContent = `${PROCEDURES[a.proc].name} reservado com sucesso.`;
+  $('rpro').textContent = PROFESSIONALS[a.pro].name; $('rproc').textContent = PROCEDURES[a.proc].name;
+  $('rquando').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }) + ' às ' + a.slot;
+</script>
+</body>
+</html>

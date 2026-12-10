@@ -1,32 +1,25 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BellaData · Protótipo</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Protótipo</title>
+<link rel="stylesheet" href="assets/bella.css">
 </head>
 <body>
-<div class="app">
-  <header class="topbar"><h1>BellaData · Protótipo</h1></header>
-  <main>
-    <p>Telas do fluxo principal da hipótese: agendar sem duplicidade e confirmar pelo lembrete. Todos os dados são fictícios.</p>
+<main class="app">
+  <p class="brand">BellaData</p>
+  <p class="eyebrow" style="margin-top:32px">Protótipo · checkpoint 03</p>
+  <h1 class="screen">Fluxo de agendamento</h1>
+  <p class="body">Telas navegáveis com dados fictícios, no design system BellaData. Nada é enviado nem gravado fora deste navegador.</p>
 
-    <h2>Paciente</h2>
-    <ul class="nav-list">
-      <li><a href="paciente-horarios.html">1. Escolher procedimento, profissional e horário <span class="hu">HU08</span></a></li>
-      <li><a href="paciente-reserva.html">2. Reserva de 5 minutos e confirmação <span class="hu">HU09 · HU10</span></a></li>
-      <li><a href="lembrete.html">3. Lembrete 24h e resposta Sim/Não <span class="hu">HU21 · HU22 · HU23</span></a></li>
-    </ul>
-
-    <h2>Recepção</h2>
-    <ul class="nav-list">
-      <li><a href="recepcao-agendar.html">4. Agendar em nome do paciente <span class="hu">HU11</span></a></li>
-      <li><a href="recepcao-grade.html">5. Grade diária e acompanhamento das confirmações <span class="hu">HU12 · HU24</span></a></li>
-    </ul>
-
-    <p class="footnote">Origem: <a href="../docs/specs/especificacao-funcional.md">especificação funcional</a>. Design system: <a href="../docs/adr/0002-design-system.md">ADR 0002</a>. Escopo: histórias Must Have e Should Have do <a href="../docs/produto/moscow.md">MoSCoW</a>.</p>
-  </main>
-</div>
+  <h2 class="section">Paciente</h2>
+  <a class="card row" href="login.html"><span><span class="card" style="display:block;margin:0;border:0;padding:0;font-size:16px;font-weight:600;color:var(--text-primary)">1 · Entrar ou cadastrar-se</span><span class="small">HU06 · login obrigatório para agendar (RN29)</span></span></a>
+  <a class="card row" href="paciente-horarios.html"><span><span style="display:block;font-size:16px;font-weight:600;color:var(--text-primary)">2 · Escolher horário</span><span class="small">HU08 e HU09 · procedimento, profissional e reserva de 5 minutos</span></span></a>
+  <a class="card row" href="lembrete.html"><span><span style="display:block;font-size:16px;font-weight:600;color:var(--text-primary)">3 · Responder ao lembrete</span><span class="small">HU23 · "Sim" confirma, "Não" cancela (RN08)</span></span></a>
+  <h2 class="section" style="margin-top:24px">Recepção</h2>
+  <a class="card row" href="recepcao-agendar.html"><span><span style="display:block;font-size:16px;font-weight:600;color:var(--text-primary)">4 · Agendar em nome do paciente</span><span class="small">HU11 · procedimento, profissional habilitado e reserva de 5 minutos</span></span></a>
+  <a class="card row" href="recepcao-grade.html"><span><span style="display:block;font-size:16px;font-weight:600;color:var(--text-primary)">5 · Acompanhar confirmações</span><span class="small">HU24 · aguardando, confirmado, desistiu ou falha no envio</span></span></a>
+</main>
 </body>
 </html>

@@ -15,17 +15,17 @@ O checkpoint 03 pede o design system escolhido e registrado em ADR, com uma regr
 
 ## Decisão
 
-Design system próprio e mínimo, em **CSS puro com *design tokens*** (variáveis CSS), sem framework de UI e sem biblioteca de componentes.
+Adotar o design system **BellaData** ([Figma](https://www.figma.com/proto/3SgsXalmAm5fJxMxfeAz4A/BellaData---Design-System?node-id=0-1)), implementado em **CSS puro com *design tokens*** (variáveis CSS), sem framework de UI e sem biblioteca de componentes.
 
 | Item | Escolha |
 |--|--|
 | Estilos | Um arquivo CSS com variáveis em `:root` (cores, espaçamento, raio, fonte). No Rails, servido pelo pipeline de assets padrão, sem dependência nova. |
-| Fonte | Pilha de fontes do sistema (`system-ui`), sem fonte externa. |
-| Cores | Primária `#8a3b62` sobre fundo claro; verde, âmbar e vermelho só para estados (confirmado, aguardando, desistiu/erro). O estado nunca é indicado só pela cor: sempre há texto. |
-| Componentes | Botão (primário e secundário), campo de formulário, cartão, horário (*slot*), selo de situação, aviso, tabela e bolha de mensagem. Cada um com uma classe própria em `styles.css`. |
-| Espaçamento | Escala de 4, 8, 16, 24 e 32 px. |
-| Responsividade | *Mobile first*: layout de coluna única até 480 px; telas da recepção podem ocupar até 760 px. |
-| Acessibilidade | Alvo de toque mínimo de 44 px; contraste de texto de pelo menos 4,5:1; foco visível; rótulo em todo campo; tabelas com `caption` e `scope`; mensagens dinâmicas com `aria-live`. |
+| Fonte | Inter, com a pilha de fontes do sistema como alternativa; sem carregar fonte de serviço externo (hospedar a Inter localmente fica para quando houver ADR de assets). |
+| Cores | Roxo principal `#493788` (ação), roxo profundo `#231B48` (hover e cabeçalhos), lavanda `#EDE7F9` (destaque), canvas `#FCFAFD`, texto `#29243B` e `#686276`, borda `#E5E0EE`; erro `#B4233A` e sucesso `#286349` para estados. O estado nunca é indicado só pela cor: sempre há texto. |
+| Componentes | Do Figma: botão (primário, secundário e texto), botão de ícone, campo, senha, checkbox, filtro, etiqueta, avatar, cartão, aviso, busca e estado vazio. Extensões deste projeto, com os mesmos tokens: horário (*slot*), contador de reserva e bolha de mensagem. Classes em `prototype/assets/bella.css`. |
+| Espaçamento | Escala base de 4 px (4, 8, 12, 16, 24, 32, 48 e 64). Raios: 12 (campos), 16 (cartões), 28 (regiões) e 32 (botões). |
+| Responsividade | *Mobile first*: layout de coluna única, com largura máxima de 430 px. |
+| Acessibilidade | Alvo de toque mínimo de 44 px (campos de 54 px); contraste de texto de pelo menos 4,5:1; foco visível; rótulo em todo campo; tabelas com `caption` e `scope`; mensagens dinâmicas com `aria-live`. |
 | Interação | HTML renderizado no servidor com Turbo e Stimulus (ADR 0001); o protótipo usa JavaScript simples só para ilustrar. |
 
 ## Alternativas consideradas
