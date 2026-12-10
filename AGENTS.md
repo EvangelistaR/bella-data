@@ -1,4 +1,4 @@
-# AGENTS.md · v2
+# AGENTS.md · v3
 
 Harness do agente deste repositório. Vale para qualquer ferramenta (Claude Code, Copilot, Cursor, Kiro). Evolui a cada checkpoint; registre as mudanças no fim do arquivo.
 
@@ -37,6 +37,8 @@ Já fixado pela especificação:
 
 Ainda sem ADR (não implemente até existir): hospedagem e deploy, provedores de WhatsApp e e-mail, assinatura digital de contratos, armazenamento de fotos. Isole cada integração atrás de uma interface.
 
+Design system definido em [ADR 0002](docs/adr/0002-design-system.md).
+
 Não adicione framework, biblioteca ou serviço sem ADR aprovado pelo Tech Lead.
 
 ## Regras
@@ -48,6 +50,7 @@ Não adicione framework, biblioteca ou serviço sem ADR aprovado pelo Tech Lead.
 - **Won't Have bloqueado:** tudo o que está em "Won't Have" no [moscow.md](docs/produto/moscow.md) é proibido no MVP: sem código, migração, teste, dependência ou preparação antecipada. Se um pedido cair nessa lista, recuse, cite o item (ex.: `PA02`) e peça a decisão ao Product Owner; só volte a ele depois que a especificação e o `moscow.md` forem atualizados.
 - **Prioridade:** implemente as HUs Must Have antes das Should Have, e estas antes das Could Have.
 - **Pendências:** comportamento que depende de uma PD aberta fica bloqueado; sinalize no PR, não escolha sozinho.
+- **Interface:** toda tela segue o [ADR 0002](docs/adr/0002-design-system.md): CSS próprio com *design tokens*, sem framework de UI, *mobile first* e acessível (alvo de toque de 44 px, contraste, rótulos). Telas novas partem do [protótipo](prototype/index.html) e citam a HU de origem.
 - **Idioma:** documentação e mensagens ao usuário em português; código e identificadores em inglês.
 
 ## Segurança e LGPD
@@ -76,3 +79,4 @@ Ver a tabela de estrutura no [README.md](README.md).
 | v0 | 01 | Versão inicial: fonte da verdade, regras, segurança e limites. Stack a definir. |
 | v1 | 03 | Stack definida conforme ADR 0001 (Rails 8, Hotwire, PostgreSQL, Solid Queue, RSpec, Bullet, RuboCop). Pendências de ADR listadas. |
 | v2 | 02 | Matriz MoSCoW incluída na fonte da verdade; itens Won't Have bloqueados no MVP e ordem de prioridade das HUs (issue #8). |
+| v3 | 03 | Design system (ADR 0002) e regra de interface; protótipo em `prototype/`. |

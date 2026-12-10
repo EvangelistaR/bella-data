@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva e confirmação · BellaData</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><h1>Confirmar agendamento</h1><a href="paciente-horarios.html">Voltar</a></header>
+  <main>
+    <span class="hu">HU09 · Reservar horário · HU10 · Confirmar agendamento</span>
+
+    <section id="reserva" class="card" aria-live="polite">
+      <h2 style="margin-top:0">Horário reservado para você</h2>
+      <p><strong>Limpeza de pele</strong> com Ana Exemplo<br>Hoje às <strong id="hora">09:00</strong></p>
+      <p>Tempo restante da reserva:</p>
+      <p class="timer" id="timer" role="timer">05:00</p>
+      <button class="btn btn--block" id="confirmar" type="button">Confirmar agendamento</button>
+      <p style="margin-bottom:0"><a href="paciente-horarios.html">Escolher outro horário</a></p>
+    </section>
+
+    <section id="sucesso" class="notice notice--ok" hidden>
+      <strong>Agendamento confirmado.</strong>
+      <p>Você receberá um lembrete 24 horas antes, por WhatsApp e e-mail.</p>
+      <a class="btn btn--secondary" href="lembrete.html">Ver exemplo do lembrete</a>
+    </section>
+
+    <section id="expirou" class="notice notice--warn" hidden>
+      <strong>A reserva expirou.</strong>
+      <p>O horário voltou a ficar livre para todos. Escolha o horário de novo.</p>
+      <a class="btn" href="paciente-horarios.html">Escolher horário</a>
+    </section>
+
+    <p class="footnote">A reserva dura 5 minutos (RN03) e a primeira pessoa a selecionar o horário fica com ele (RN02). Para ver a expiração mais rápido, abra esta tela com <code>?s=10</code> (10 segundos). Dados fictícios.</p>
+  </main>
+</div>
+<script>
+  var params = new URLSearchParams(location.search);
+  if (params.get('h')) document.getElementById('hora').textContent = params.get('h');
+  var restante = parseInt(params.get('s') || '300', 10);
+  var timer = document.getElementById('timer');
+  function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+  timer.textContent = fmt(restante);
+  var id = setInterval(function () {
+    restante -= 1;
+    timer.textContent = fmt(Math.max(restante, 0));
+    if (restante <= 0) {
+      clearInterval(id);
+      document.getElementById('reserva').hidden = true;
+      document.getElementById('expirou').hidden = false;
+    }
+  }, 1000);
+  document.getElementById('confirmar').addEventListener('click', function () {
+    clearInterval(id);
+    document.getElementById('reserva').hidden = true;
+    document.getElementById('sucesso').hidden = false;
+  });
+</script>
+</body>
+</html>

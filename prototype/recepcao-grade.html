@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade e confirmações · BellaData</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app app--wide">
+  <header class="topbar"><h1>Recepção · Grade do dia</h1><a href="index.html">Mapa</a></header>
+  <main>
+    <span class="hu">HU12 · Visualizar a grade diária</span>
+    <h2>Hoje</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Agendamentos de hoje por profissional</caption>
+        <thead><tr><th scope="col">Hora</th><th scope="col">Profissional</th><th scope="col">Paciente</th><th scope="col">Procedimento</th></tr></thead>
+        <tbody>
+          <tr><td>09:00</td><td>Ana Exemplo</td><td>Maria Exemplo</td><td>Limpeza de pele</td></tr>
+          <tr><td>10:00</td><td>Bia Exemplo</td><td>João Exemplo</td><td>Peeling</td></tr>
+          <tr><td>14:30</td><td>Ana Exemplo</td><td>Paciente Exemplo</td><td>Limpeza de pele</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="hu" style="margin-top:24px">HU24 · Acompanhar as confirmações</span>
+    <h2>Amanhã</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Situação das confirmações dos agendamentos de amanhã</caption>
+        <thead><tr><th scope="col">Hora</th><th scope="col">Paciente</th><th scope="col">Situação</th></tr></thead>
+        <tbody>
+          <tr><td>09:00</td><td>Maria Exemplo</td><td><span class="badge badge--ok">Confirmado</span></td></tr>
+          <tr><td>11:00</td><td>João Exemplo</td><td><span class="badge badge--wait">Aguardando</span></td></tr>
+          <tr><td>14:00</td><td>Paciente Exemplo</td><td><span class="badge badge--off">Desistiu</span></td></tr>
+          <tr><td>16:00</td><td>Cliente Exemplo</td><td><span class="badge badge--off">Falha no envio</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:24px"><a class="btn" href="recepcao-agendar.html">Novo agendamento</a></p>
+    <p class="footnote">Profissional vê só a própria grade; recepção e administrador veem todas (RN15, RN18). A situação é atualizada sem recarregar a página. Dados fictícios.</p>
+  </main>
+</div>
+</body>
+</html>

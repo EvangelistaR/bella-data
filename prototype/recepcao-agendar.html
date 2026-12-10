@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar em nome do paciente · BellaData</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><h1>Recepção · Agendar</h1><a href="recepcao-grade.html">Grade do dia</a></header>
+  <main>
+    <span class="hu">HU11 · Agendar em nome do paciente</span>
+
+    <form id="form" novalidate>
+      <label class="field">
+        <span>Paciente cadastrado</span>
+        <select id="paciente" required>
+          <option value="">Selecione</option>
+          <option>Maria Exemplo</option>
+          <option>João Exemplo</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Procedimento</span>
+        <select id="procedimento" required>
+          <option value="">Selecione</option>
+          <option value="limpeza">Limpeza de pele (60 min)</option>
+          <option value="peeling">Peeling (45 min)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Profissional</span>
+        <select id="profissional" required disabled>
+          <option value="">Escolha o procedimento primeiro</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Horário livre</span>
+        <select id="horario" required>
+          <option value="">Selecione</option>
+          <option>Amanhã 09:00</option>
+          <option>Amanhã 11:00</option>
+          <option>Amanhã 16:00</option>
+        </select>
+      </label>
+      <button class="btn btn--block" type="submit">Reservar e confirmar</button>
+    </form>
+
+    <p id="saida" class="notice" hidden aria-live="polite"></p>
+    <p class="footnote">Só aparecem profissionais habilitados para o procedimento (RN32). Se o paciente selecionar o mesmo horário no aplicativo antes, a seleção da recepção é recusada (RN02). Dados fictícios.</p>
+  </main>
+</div>
+<script>
+  var profs = { limpeza: ['Ana Exemplo', 'Bia Exemplo'], peeling: ['Bia Exemplo'] };
+  var proc = document.getElementById('procedimento');
+  var prof = document.getElementById('profissional');
+  proc.addEventListener('change', function () {
+    prof.innerHTML = '<option value="">Selecione</option>' +
+      (profs[proc.value] || []).map(function (n) { return '<option>' + n + '</option>'; }).join('');
+    prof.disabled = !proc.value;
+  });
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var out = document.getElementById('saida');
+    var ok = ['paciente', 'procedimento', 'profissional', 'horario'].every(function (id) { return document.getElementById(id).value; });
+    out.hidden = false;
+    out.className = ok ? 'notice notice--ok' : 'notice notice--warn';
+    out.textContent = ok ? 'Agendamento gravado no nome do paciente.' : 'Preencha todos os campos para agendar.';
+  });
+</script>
+</body>
+</html>

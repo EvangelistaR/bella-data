@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolher horário · BellaData</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><h1>Agendar</h1><a href="index.html">Mapa</a></header>
+  <main>
+    <span class="hu">HU08 · Consultar horários disponíveis</span>
+
+    <h2>1. O que você quer fazer?</h2>
+    <label class="field">
+      <span>Procedimento</span>
+      <select id="procedimento">
+        <option value="">Selecione</option>
+        <option value="limpeza">Limpeza de pele (60 min)</option>
+        <option value="peeling">Peeling (45 min)</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Profissional</span>
+      <select id="profissional" disabled>
+        <option value="">Escolha o procedimento primeiro</option>
+      </select>
+    </label>
+
+    <h2>2. Horários livres</h2>
+    <p id="aviso" class="notice">Escolha um procedimento e um profissional para ver os horários.</p>
+    <ul id="slots" class="slots" hidden aria-label="Horários livres"></ul>
+
+    <p class="footnote">Horários reservados por outra pessoa ou bloqueados aparecem indisponíveis (RN02, RN18). A lista de profissionais só traz quem realiza o procedimento (RN17, RN32). Dados fictícios.</p>
+  </main>
+</div>
+<script>
+  // Dados fictícios apenas para ilustrar o fluxo.
+  var profissionais = {
+    limpeza: ['Ana Exemplo', 'Bia Exemplo'],
+    peeling: ['Bia Exemplo']
+  };
+  var indisponiveis = ['10:00', '14:30'];
+  var horarios = ['09:00', '10:00', '11:00', '13:30', '14:30', '16:00'];
+  var proc = document.getElementById('procedimento');
+  var prof = document.getElementById('profissional');
+  var slots = document.getElementById('slots');
+  var aviso = document.getElementById('aviso');
+
+  proc.addEventListener('change', function () {
+    prof.innerHTML = '<option value="">Selecione</option>';
+    (profissionais[proc.value] || []).forEach(function (n) {
+      prof.innerHTML += '<option>' + n + '</option>';
+    });
+    prof.disabled = !proc.value;
+    if (!proc.value) prof.innerHTML = '<option value="">Escolha o procedimento primeiro</option>';
+    render();
+  });
+  prof.addEventListener('change', render);
+
+  function render() {
+    var ok = proc.value && prof.value;
+    slots.hidden = !ok;
+    aviso.hidden = !!ok;
+    if (!ok) return;
+    slots.innerHTML = horarios.map(function (h) {
+      var off = indisponiveis.indexOf(h) >= 0;
+      return '<li>' + (off
+        ? '<button class="slot" disabled aria-label="' + h + ', indisponível">' + h + '</button>'
+        : '<a class="slot btn btn--secondary" style="padding:0" href="paciente-reserva.html?h=' + h + '">' + h + '</a>') + '</li>';
+    }).join('');
+  }
+</script>
+</body>
+</html>

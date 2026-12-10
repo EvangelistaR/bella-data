@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembrete · BellaData</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><h1>Lembrete 24h</h1><a href="index.html">Mapa</a></header>
+  <main>
+    <span class="hu">HU21 · WhatsApp · HU22 · E-mail · HU23 · Confirmar presença</span>
+
+    <h2>WhatsApp</h2>
+    <div class="chat" aria-label="Conversa de WhatsApp de exemplo">
+      <div class="bubble">
+        Olá, Maria Exemplo! Lembrete da Clínica Exemplo:<br>
+        <strong>Limpeza de pele</strong> com <strong>Ana Exemplo</strong><br>
+        Amanhã, às <strong>09:00</strong>.<br><br>
+        Você confirma presença? Responda <strong>Sim</strong> ou <strong>Não</strong>.
+      </div>
+      <div id="resposta" class="bubble bubble--me" hidden></div>
+      <div id="botoes">
+        <button class="btn" type="button" data-resp="Sim">Sim</button>
+        <button class="btn btn--secondary" type="button" data-resp="Não">Não</button>
+      </div>
+    </div>
+    <p id="resultado" class="notice" hidden aria-live="polite"></p>
+
+    <h2>E-mail</h2>
+    <div class="card">
+      <p><strong>Assunto:</strong> Lembrete: Limpeza de pele amanhã às 09:00</p>
+      <p>Resumo: Limpeza de pele com Ana Exemplo, amanhã às 09:00.<br>
+      Endereço: Rua Exemplo, 123 (fictício).</p>
+      <p><span class="badge badge--ok">Anexo</span> agendamento.ics (adiciona ao Google Agenda ou Apple Calendar)</p>
+    </div>
+
+    <p class="footnote">Respondendo "Sim", a presença fica confirmada. Respondendo "Não", o agendamento é cancelado e o horário volta a ficar livre. Sem resposta, o agendamento é mantido (RN08). Dados fictícios.</p>
+  </main>
+</div>
+<script>
+  var msgs = {
+    'Sim': ['notice notice--ok', 'Presença confirmada. Até amanhã!'],
+    'Não': ['notice notice--warn', 'Agendamento cancelado. O horário voltou a ficar livre para outras pessoas.']
+  };
+  document.querySelectorAll('[data-resp]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var r = b.getAttribute('data-resp');
+      var resp = document.getElementById('resposta');
+      resp.textContent = r; resp.hidden = false;
+      document.getElementById('botoes').hidden = true;
+      var out = document.getElementById('resultado');
+      out.className = msgs[r][0]; out.textContent = msgs[r][1]; out.hidden = false;
+    });
+  });
+</script>
+</body>
+</html>
