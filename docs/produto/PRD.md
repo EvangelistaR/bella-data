@@ -1,6 +1,6 @@
 # PRD · Gestão de Clínicas de Estética
 
-**Versão:** v0 (esqueleto, checkpoint 01)**Detalhe:** histórias, regras e critérios completos em [especificação funcional](../specs/especificacao-funcional.md). Este PRD resume; a especificação manda em caso de divergência.
+**Versão:** v1 (consolidada, checkpoint 02) · **Detalhe:** histórias, regras e critérios completos na [especificação funcional](../specs/especificacao-funcional.md), priorização em [moscow.md](moscow.md) e estratégia de IA em [ai-canvas.md](ai-canvas.md). Este PRD resume; a especificação vence em caso de divergência.
 
 ## 1. Visão e objetivo
 
@@ -19,21 +19,25 @@ O MVP resolve o fluxo central da operação diária: o paciente marca sem risco 
 | Recepção | Confirmar presença um a um por telefone ou WhatsApp | Agendar pelo paciente e ver quem confirmou |
 | Paciente | Esquece o horário; precisa ligar para marcar | Marcar pelo celular e receber lembrete com o compromisso na agenda |
 
-Primeiros clientes: clínicas pequenas e médias, com mais de um profissional, que fazem procedimentos invasivos *(hipótese, validar no discovery)*.
+Primeiros clientes (segmento-alvo do MVP): clínicas de estética pequenas e médias, com mais de um profissional, que realizam procedimentos invasivos (calibração de linha de base via [pesquisa-clinicas.md](pesquisa-clinicas.md)).
 
 ## 3. Requisitos funcionais (MVP)
 
 | Módulo | O produto faz | Histórias |
 |--|--|--|
-| Administração | Cadastra profissionais e grades, procedimentos com duração e indicação de invasivo, usuários e perfis, modelos de contrato | HU01–HU04 |
-| Acesso do paciente | Instala na tela inicial, cadastro com consentimento LGPD, cadastro pela recepção | HU05–HU07 |
-| Agenda | Consulta por procedimento e profissional, reserva do horário por 5 minutos, confirmação, agendamento pela recepção, grade diária, bloqueio de folga, cancelamento *(proposta)* | HU08–HU13, HU25 |
-| Prontuário | Anamnese fixa com exportação em PDF, fotos Antes/Depois, histórico do paciente | HU14–HU17 |
-| Contratos | Gera contrato com variáveis, assinatura por *touchscreen*, consulta do contrato assinado | HU18–HU20 |
-| Assistente de IA no WhatsApp | Profissional pergunta pelo WhatsApp e a IA responde sobre a agenda do dia, clientes e procedimentos *(proposta)* | HU26 |
-| Comunicação | Lembrete 24h por WhatsApp com "Sim/Não" e e-mail com anexo de calendário; acompanhamento das confirmações *(proposta)* | HU21–HU24 |
+| Administração | Cadastra profissionais com grades e lista de procedimentos que realizam (exclusivo do administrador), procedimentos com duração e indicação de invasivo, usuários e perfis, modelos de contrato e modelos de anamnese por procedimento (a partir de um modelo padrão básico) | HU01–HU04, HU27 |
+| Acesso do paciente | Instala na tela inicial, cadastro com consentimento LGPD (nome, nascimento, telefone/WhatsApp e e-mail obrigatórios; CPF só no contrato), login para agendar, cadastro pela recepção | HU05–HU07 |
+| Agenda | Escolha obrigatória de procedimento e profissional, reserva do horário por 5 minutos, confirmação, agendamento pela recepção, grade diária (própria para o profissional; todas para recepção e administrador), bloqueio de horários livres de folga pelo profissional, cancelamento a qualquer momento antes do atendimento e remarcação sem limite até 24h antes | HU08–HU13, HU25 |
+| Prontuário | Anamnese no modelo do procedimento, reaproveitada no mesmo procedimento, com exportação em PDF; fotos Antes/Depois; histórico do paciente | HU14–HU17 |
+| Contratos | Gera contrato com variáveis, assinatura por *touchscreen*, consulta do contrato assinado; procedimento invasivo só é registrado como realizado com contrato assinado | HU18–HU20 |
+| Assistente de IA no WhatsApp | Profissional reconhecido pelo número de WhatsApp vinculado pergunta pelo WhatsApp e a IA responde sobre a agenda do dia, clientes e procedimentos | HU26 |
+| Comunicação | Lembrete 24h por WhatsApp com "Sim/Não" (resposta "Não" cancela e libera o horário; sem resposta mantém) e e-mail com anexo de calendário; acompanhamento das confirmações pela recepção | HU21–HU24 |
 
-**Fora do MVP:** construtor de anamnese, assinatura remota, comparador de fotos, marca d'água, *push*, cache *offline*, visões semanal e mensal, insumos por sessão (ver "Não contempla" na especificação).
+**Priorização MoSCoW ([moscow.md](moscow.md)):** 22 histórias *Must Have* (`HU01–HU12`, `HU14–HU22`, `HU27`), 4 *Should Have* (`HU23–HU26`) e 1 *Could Have* (`HU13`); entregas futuras (`PA01–PA19`) bloqueadas em *Won't Have*.
+
+**Resumo executivo da IA ([ai-canvas.md](ai-canvas.md)):** assistente somente leitura no WhatsApp para os profissionais da clínica (`HU26`, `RN20–RN22`), com reconhecimento estrito pelo número de WhatsApp vinculado, minimização de contexto no banco (sem envio de dados clínicos/sensíveis) e *evals* contínuos no CI (`≥ 95%` de acerto em consultas e `100%` em segurança/LGPD).
+
+**Fora do MVP:** campos de assinatura e marcações anatômicas na anamnese, assinatura remota, evidências avançadas de assinatura (OTP, hash SHA-256 e envio automático de cópia), comparador de fotos, marca d'água, *push*, cache *offline*, visões semanal e mensal, insumos por sessão (ver "Não contempla" na especificação).
 
 ## 4. Requisitos não funcionais
 
@@ -43,12 +47,12 @@ Primeiros clientes: clínicas pequenas e médias, com mais de um profissional, q
 | Concorrência | Reserva temporária de 5 minutos; em cliques simultâneos só o primeiro vence; confirmação gravada por inteiro ou não gravada |
 | Disponibilidade | Alta disponibilidade para acessos simultâneos à agenda *(meta a definir)* |
 | Segurança | Controle de acesso por perfil; criptografia de fotos e dados sensíveis; contrato assinado em PDF não editável |
-| Privacidade | Conformidade com a LGPD e normas de dados de saúde; consentimento no cadastro |
-| Pontualidade | Verificação dos lembretes a cada 30 ou 60 minutos, sem envio duplicado |
+| Privacidade | Conformidade com a LGPD e normas de dados de saúde; consentimento no cadastro; guarda mínima de 20 anos para fotos, anamneses e contratos (exclusão apenas de cadastro sem atendimento) |
+| Pontualidade | Verificação dos lembretes a cada 30 minutos, sem envio duplicado |
 
 ## 5. Critérios de aceite
 
-90 critérios no formato Dado/Quando/Então estão na especificação funcional. Os que definem o fluxo principal:
+124 critérios no formato Dado/Quando/Então estão na especificação funcional. Os que definem o fluxo principal:
 
 1. **Dado** duas pessoas selecionando o mesmo horário ao mesmo tempo, **quando** as seleções chegarem, **então** só a primeira obtém a reserva e a segunda é avisada (HU09).
 1. **Dado** uma reserva não confirmada, **quando** se passarem 5 minutos, **então** o horário volta a aparecer livre para todos (HU09).
@@ -61,14 +65,15 @@ Primeiros clientes: clínicas pequenas e médias, com mais de um profissional, q
 
 | Métrica | Tipo | Meta |
 |--|--|--|
-| Taxa de faltas | Principal (instrumentar no MVP) | *definir no checkpoint 02* |
+| Taxa de faltas | Principal (instrumentar no MVP) | ≤ 8% (ou queda relativa de 35% a 40% sobre a linha de base da clínica) |
 | Marcações duplicadas | Guarda | 0 |
-| Lembretes respondidos com "Sim" | Engajamento | *a definir* |
-| Agendamentos feitos pelo próprio paciente | Adoção | *a definir* |
-| Procedimentos invasivos com contrato assinado | Conformidade | 100% *(proposta)* |
+| Lembretes respondidos com "Sim" | Engajamento | ≥ 60% a 65% |
+| Agendamentos feitos pelo próprio paciente | Adoção | 1º mês: ≥ 15% a 20% · 3º mês: ≥ 30% a 35% · 6º mês em diante: ≥ 45% a 50% |
+| Procedimentos invasivos com contrato assinado | Conformidade | 100% (garantido pelo bloqueio da RN12) |
+| Assistente de IA no WhatsApp (HU26) | Qualidade / Adoção | Acerto nos evals ≥ 95% e segurança/LGPD 100% (ver [ai-canvas.md](ai-canvas.md)); meta de adoção semanal *a definir* |
 
-## Em aberto para o PRD v1
+## 7. Dependências para os próximos checkpoints
 
-- **IA no produto:** decidido pelo POD em 16/11/2026: assistente de IA no WhatsApp para os profissionais consultarem agenda do dia, clientes e procedimentos (HU26, ver [hipotese.md](hipotese.md)); a previsão de falta foi descartada. PD12–PD14 resolvidas pela PO em 17/11 (RN21, RN22). Falta o AI Canvas.
-- Pendências de definição PD01–PD14 da especificação funcional.
-- Priorização MoSCoW do MVP (checkpoint 02).
+- **Discovery:** validação pelo POD e aplicação de [pesquisa-clinicas.md](pesquisa-clinicas.md) para levantar a linha de base das clínicas.
+- **Metas técnicas e de adoção da IA:** definição das metas de tempo de carregamento e disponibilidade (Seção 4, com Tech Lead e Quality & Ops nas ADRs de arquitetura/infraestrutura) e da meta de adoção semanal do assistente de IA (Seção 6).
+- **Conteúdos para implantação:** campos do modelo padrão básico de anamnese (`PD05`), textos-base dos contratos (`PD07`, Jurídico) e redação final do termo de consentimento LGPD (`PD09`, DPO).
