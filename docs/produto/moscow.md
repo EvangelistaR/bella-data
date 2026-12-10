@@ -41,7 +41,7 @@ Classificação das 27 histórias de usuário da [especificação funcional](../
 | HU16 | Registrar fotos "Antes" e "Depois" | |
 | HU17 | Consultar o histórico do paciente | |
 | HU18 | Gerar contrato do procedimento invasivo | PD07 (texto-base) |
-| HU19 | Assinar o contrato no dispositivo | PD08 |
+| HU19 | Assinar o contrato no dispositivo | |
 | HU20 | Consultar contrato assinado | |
 | HU21 | Receber lembrete por WhatsApp | PA07 |
 | HU22 | Receber lembrete por e-mail com anexo de calendário | |
@@ -81,6 +81,7 @@ Nenhum destes itens deve ser implementado no MVP. O bloqueio está nas regras "F
 | Arquivo de calendário já na confirmação do agendamento | PA14 |
 | Envio do link do contrato e da anamnese após o agendamento | PA15 |
 | Assinatura remota de contrato | PA16 |
+| Evidências adicionais de assinatura (OTP, manifesto com IP/dispositivo/hash SHA-256 e envio automático de cópia do PDF ao paciente) | PA19 |
 | Marca d'água nas fotos exportadas | PA17 |
 | Cache offline do PWA | PA18 |
 | Financeiro, pagamentos, estoque e comissões | PA09, "Não contempla" |
@@ -110,12 +111,11 @@ O comportamento que depende de uma pendência aberta fica bloqueado até a decis
 | PD05 | Resolvida em parte (falta o conteúdo do modelo padrão) | HU27 |
 | PD06 | Resolvida | HU02, HU18 |
 | PD07 | Resolvida em parte (textos-base posteriores) | HU04, HU18 |
-| PD08 | Aberta (aguardando validação com o POD) | HU19 |
+| PD08 | Resolvida (requisitos adicionais em PA19, fora do MVP) | HU19 |
 | PD09 | Resolvida em parte (falta o texto do termo LGPD) | HU06, HU07 |
 | PD10 | Resolvida | HU06, HU17, HU20 |
 | PD11 | Resolvida | HU01, HU12, HU25 |
 
 ## Pontos para validação
 
-- **PD08:** está aberta (aguardando validação com o POD) e afeta história Must Have (HU19).
 - **Pendências parciais em histórias Must Have:** conteúdo do modelo padrão de anamnese (`PD05` → `HU27`), textos-base dos contratos (`PD07` → `HU04`, `HU18`) e texto final do termo LGPD (`PD09` → `HU06`, `HU07`).

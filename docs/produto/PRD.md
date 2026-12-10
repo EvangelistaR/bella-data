@@ -33,7 +33,7 @@ Primeiros clientes: clínicas pequenas e médias, com mais de um profissional, q
 | Assistente de IA no WhatsApp | Profissional reconhecido pelo número de WhatsApp vinculado pergunta pelo WhatsApp e a IA responde sobre a agenda do dia, clientes e procedimentos | HU26 |
 | Comunicação | Lembrete 24h por WhatsApp com "Sim/Não" (resposta "Não" cancela e libera o horário; sem resposta mantém) e e-mail com anexo de calendário; acompanhamento das confirmações *(proposta)* | HU21–HU24 |
 
-**Fora do MVP:** campos de assinatura e marcações anatômicas na anamnese, assinatura remota, comparador de fotos, marca d'água, *push*, cache *offline*, visões semanal e mensal, insumos por sessão (ver "Não contempla" na especificação).
+**Fora do MVP:** campos de assinatura e marcações anatômicas na anamnese, assinatura remota, evidências avançadas de assinatura (OTP, hash SHA-256 e envio automático de cópia), comparador de fotos, marca d'água, *push*, cache *offline*, visões semanal e mensal, insumos por sessão (ver "Não contempla" na especificação).
 
 ## 4. Requisitos não funcionais
 
@@ -70,5 +70,5 @@ Primeiros clientes: clínicas pequenas e médias, com mais de um profissional, q
 ## Em aberto para o PRD v1
 
 - **IA no produto:** decidido pelo POD em 16/11/2026: assistente de IA no WhatsApp para os profissionais consultarem agenda do dia, clientes e procedimentos (HU26, ver [hipotese.md](hipotese.md) e [ai-canvas.md](ai-canvas.md)); a previsão de falta foi descartada. PD12–PD14 resolvidas pela PO (RN21, RN22, com número de WhatsApp vinculado obrigatório em 09/12) e metas dos evals aprovadas no AI Canvas; faltam as metas numéricas de produto.
-- Pendências de definição da especificação funcional: aberta PD08 (aguardando validação com o POD); resolvidas em parte PD05 (conteúdo do modelo padrão de anamnese), PD07 (textos-base dos contratos) e PD09 (texto do termo LGPD). PD01–PD04, PD06 e PD10–PD14 resolvidas.
+- Pendências de definição da especificação funcional: nenhuma aberta; resolvidas em parte PD05 (conteúdo do modelo padrão de anamnese), PD07 (textos-base dos contratos) e PD09 (texto do termo LGPD). PD01–PD04, PD06, PD08 (requisitos adicionais postergados para versão futura, PA19) e PD10–PD14 resolvidas.
 - Priorização MoSCoW do MVP consolidada em [moscow.md](moscow.md).
