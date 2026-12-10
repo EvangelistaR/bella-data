@@ -1,6 +1,6 @@
 # PRD · Gestão de Clínicas de Estética
 
-**Versão:** v1 (checkpoint 02) · **Detalhe:** histórias, regras e critérios completos na [especificação funcional](../specs/especificacao-funcional.md), priorização em [moscow.md](moscow.md) e estratégia de IA em [ai-canvas.md](ai-canvas.md). Este PRD resume; a especificação vence em caso de divergência.
+**Versão:** v1 (consolidada, checkpoint 02) · **Detalhe:** histórias, regras e critérios completos na [especificação funcional](../specs/especificacao-funcional.md), priorização em [moscow.md](moscow.md) e estratégia de IA em [ai-canvas.md](ai-canvas.md). Este PRD resume; a especificação vence em caso de divergência.
 
 ## 1. Visão e objetivo
 
@@ -32,6 +32,10 @@ Primeiros clientes (segmento-alvo do MVP): clínicas de estética pequenas e mé
 | Contratos | Gera contrato com variáveis, assinatura por *touchscreen*, consulta do contrato assinado; procedimento invasivo só é registrado como realizado com contrato assinado | HU18–HU20 |
 | Assistente de IA no WhatsApp | Profissional reconhecido pelo número de WhatsApp vinculado pergunta pelo WhatsApp e a IA responde sobre a agenda do dia, clientes e procedimentos | HU26 |
 | Comunicação | Lembrete 24h por WhatsApp com "Sim/Não" (resposta "Não" cancela e libera o horário; sem resposta mantém) e e-mail com anexo de calendário; acompanhamento das confirmações pela recepção | HU21–HU24 |
+
+**Priorização MoSCoW ([moscow.md](moscow.md)):** 22 histórias *Must Have* (`HU01–HU12`, `HU14–HU22`, `HU27`), 4 *Should Have* (`HU23–HU26`) e 1 *Could Have* (`HU13`); entregas futuras (`PA01–PA19`) bloqueadas em *Won't Have*.
+
+**Resumo executivo da IA ([ai-canvas.md](ai-canvas.md)):** assistente somente leitura no WhatsApp para os profissionais da clínica (`HU26`, `RN20–RN22`), com reconhecimento estrito pelo número de WhatsApp vinculado, minimização de contexto no banco (sem envio de dados clínicos/sensíveis) e *evals* contínuos no CI (`≥ 95%` de acerto em consultas e `100%` em segurança/LGPD).
 
 **Fora do MVP:** campos de assinatura e marcações anatômicas na anamnese, assinatura remota, evidências avançadas de assinatura (OTP, hash SHA-256 e envio automático de cópia), comparador de fotos, marca d'água, *push*, cache *offline*, visões semanal e mensal, insumos por sessão (ver "Não contempla" na especificação).
 
