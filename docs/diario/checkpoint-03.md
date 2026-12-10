@@ -1,0 +1,36 @@
+# Diário agêntico · checkpoint 03
+
+## Ferramenta de IA utilizada
+
+**Claude Code** (CLI), modelo Claude Sonnet 5.5, nesta etapa (protótipo, ADR, tags e documentação do checkpoint 03). No checkpoint 02 as documentações registraram Google Antigravity (modelos Gemini e Claude Opus), conforme o [diário do checkpoint 02](checkpoint-02.md). O `AGENTS.md` cita Claude Code, Copilot, Cursor e Kiro como ferramentas possíveis; só as duas acima foram usadas de fato, segundo os registros.
+
+## 09/12/2026 · Leitura do feedback da issue #18
+
+- **Pedido:** o Tech Lead pediu para verificar o repositório contra a [issue #18](https://github.com/EvangelistaR/bella-data/issues/18) (feedback do professor).
+- **O que o agente fez:** comparou cada ponto da issue com o repositório e listou o que faltava: tags, `prototype/`, ADR do design system, diário do checkpoint 03, evidências de discovery, teste com usuários, proteção da `main`.
+- **Onde errou:** o primeiro comando para ler a issue voltou vazio e foi preciso repetir com outro formato. Ao listar as pendências, a numeração da tabela mostrada ao Tech Lead diferiu da do plano interno, o que gerou uma pergunta de esclarecimento.
+- **Intervenção do POD:** o Tech Lead pediu foco nas tags e depois em criar tudo o que estava pendente, deixando o teste com usuários em aberto.
+
+## 09/12/2026 · Tags de checkpoint
+
+- **Pedido:** criar as tags associando-as aos labels dos PRs.
+- **O que o agente fez:** criou e publicou `checkpoint-01` em `013624b` (último PR com o label, #3, que já contém o #4) e `checkpoint-02` em `8e7297c` (merge do PR #20, depois que o Tech Lead o mesclou). A `checkpoint-03` fica para o commit final do checkpoint.
+- **Onde o agente se conteve:** o `AGENTS.md` proíbe o agente de criar tags de checkpoint. O agente só criou depois do pedido explícito do Tech Lead, perguntou em qual commit ficaria a `checkpoint-02` e só publicou após autorização. Não fez merge do PR #20.
+
+## 09/12/2026 · Protótipo, ADR 0002 e documentação do checkpoint
+
+- **O que o agente fez:** criou `prototype/` (6 telas HTML com CSS próprio, dados fictícios, cada tela citando a HU de origem), o [ADR 0002](../adr/0002-design-system.md) (design system em CSS puro com *design tokens*), a regra de interface no `AGENTS.md` (v3) e este diário. Preencheu a seção 1.1 e 1.2 do [AI Canvas](../produto/ai-canvas.md) (o que só a IA resolve e o fluxo principal para o checkpoint 05) como **proposta**. Criou modelos vazios para o [teste com usuários](../produto/teste-usuarios-cp03.md) e as [evidências de discovery](../produto/evidencias-discovery.md).
+- **Onde o agente interpretou:** escolheu CSS próprio em vez de Tailwind ou Bootstrap por não exigir dependência nova (o `AGENTS.md` exige ADR para isso); o ADR está como **Proposta**, aguardando o Tech Lead. Escolheu as HUs do fluxo da hipótese (HU08 a HU12 e HU21 a HU24) para o protótipo, incluindo Should Have (HU23, HU24) porque fazem parte da hipótese de confirmação pelo lembrete.
+- **Onde o agente se conteve:** não inventou usuários, respostas de discovery ou resultados de teste. A conformidade de acessibilidade do protótipo foi apenas calculada (contraste mínimo de 4,66:1 nos pares de cor), não medida com ferramenta. A resposta sobre o que só a IA resolve é proposta e pode concluir que o assistente não é essencial.
+- **Intervenção do POD:** o Tech Lead escolheu deixar o teste com usuários em aberto e pediu só modelos vazios.
+
+## Aprovações do POD
+
+*A preencher pelo POD:* quem aprovou o ajuste do MoSCoW e a validação das PDs deixadas "para verificação posterior" (o diário do checkpoint 02 registra apenas "a PO" e "o Tech Lead", sem os demais integrantes), e quem aprovou o ADR 0002.
+
+## Pendente
+
+- Teste do protótipo com 2 ou mais usuários reais (modelo em [teste-usuarios-cp03.md](../produto/teste-usuarios-cp03.md)).
+- Evidências do discovery (issue #6).
+- Aprovação do ADR 0002 pelo Tech Lead e validação da PO sobre as seções 1.1 e 1.2 do AI Canvas.
+- Confirmar a proteção da `main` e atualizar o remote para `bella-data`.

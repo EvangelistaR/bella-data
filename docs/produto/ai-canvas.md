@@ -15,6 +15,20 @@ Itens marcados com *(proposta)* não constam na [especificação funcional](../s
 
 **Hipótese de valor da IA:** acreditamos que um assistente de IA no WhatsApp, para profissionais de clínicas de estética, reduz o tempo gasto procurando informação entre atendimentos. Saberemos que é verdade pelas métricas da [seção 7](#7-estratégia-de-avaliação-contínua-evals).
 
+### 1.1 O que só a IA resolve *(proposta, feedback do checkpoint 03, issue #18)*
+
+**Teste "sem IA":** sem o assistente, o produto continua resolvendo a dor principal da hipótese (faltas e marcação duplicada): a agenda sem duplicidade e os lembretes 24 horas antes não dependem de IA. A IA, portanto, não é o que sustenta a hipótese de valor; ela resolve uma dor **diferente**, a do profissional.
+
+| Dor | Sem IA | Com o assistente |
+|--|--|--|
+| Profissional entre dois atendimentos, de luvas ou com as mãos ocupadas, quer saber "quem é meu próximo cliente" ou "o que tenho às 15h" | Abrir o aplicativo, entrar na grade (HU12) e procurar, ou perguntar à recepção | Escrever a pergunta em linguagem natural no WhatsApp e receber só nome, data, horário, procedimento e situação da confirmação (RN21) |
+
+**Limite assumido:** a consulta em si é possível sem IA (grade diária, HU12). O que a IA acrescenta é o **acesso por pergunta livre, sem abrir o sistema**. Se o POD considerar que isso não justifica o custo e o risco de LGPD, o assistente é Should Have (HU26) e pode ficar fora do MVP sem prejudicar a hipótese principal. **Decisão da PO pendente.**
+
+### 1.2 Fluxo principal para o checkpoint 05 *(proposta)*
+
+URL pública com o fluxo que prova a hipótese, sem depender da IA: o paciente escolhe procedimento, profissional e horário (HU08), reserva por 5 minutos (HU09) e confirma (HU10); o lembrete sai 24 horas antes (HU21, HU22); o paciente responde "Sim" ou "Não" (HU23); a recepção acompanha a situação e a grade (HU12, HU24). O assistente (HU26) entra depois, se houver folga. **Validação da PO pendente.**
+
 ## 2. Casos de uso
 
 | # | Caso de uso | Exemplo de pergunta | Resposta esperada | Origem |
