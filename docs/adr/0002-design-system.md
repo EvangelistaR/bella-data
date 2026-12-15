@@ -1,6 +1,6 @@
 # ADR 0002 · Design system
 
-- **Status:** Proposta (aguarda aprovação do Tech Lead)
+- **Status:** Aprovada pelo Tech Lead em 2026-12-15 (aprovação informada pelo usuário)
 - **Data:** 2026-12-09
 - **Checkpoint:** 03
 
