@@ -34,9 +34,9 @@
 </main>
 <script src="assets/bella.js"></script>
 <script>
-  const user = store.get('user');
-  if (!user) location.replace('login.html'); // RN29: login obrigatório para agendar
-  document.getElementById('av').textContent = (user?.name || 'PE').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+  // Protótipo: o fluxo segue sem autenticação; sem login, usa um paciente fictício (RN29 vale só na aplicação real).
+  const user = store.get('user') || { name: 'Paciente Exemplo' };
+  document.getElementById('av').textContent = (user.name || 'PE').split(/\s+/).map((p) => p[0]).slice(0, 2).join('').toUpperCase();
 
   const $ = (id) => document.getElementById(id);
   let proc = '', pro = '', day = 0, slot = '';
