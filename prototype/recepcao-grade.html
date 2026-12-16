@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Confirmações de amanhã</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="topbar"><p class="brand">BellaData</p><span class="tag">Recepção</span></div>
+    <p class="eyebrow">Confirmações</p>
+    <h1 class="screen">Amanhã</h1>
+    <p class="small" id="sub"></p>
+  </header>
+  <div class="chips" id="filtros" role="group" aria-label="Filtrar por situação"></div>
+  <div id="lista" aria-live="polite"></div>
+  <div class="empty" id="vazio" hidden><i data-icon="search"></i><p class="title">Nenhum agendamento</p><p class="small" style="margin:0">Não há agendamentos nesta situação.</p></div>
+  <a class="btn btn-primary" href="recepcao-agendar.html" style="margin-top:16px">Agendar para um paciente <i data-icon="plus"></i></a>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STATUS = { Aguardando: ['', 'Aguardando'], Confirmado: ['ok', 'Confirmado'], Desistiu: ['err', 'Desistiu'], Falha: ['err', 'Falha no envio'] };
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const seed = [ // dados fictícios
+    { patient: 'Paciente A (fictício)', proc: 'limpeza', pro: 'camila', slot: '08:00', status: 'Confirmado' },
+    { patient: 'Paciente B (fictício)', proc: 'botox', pro: 'juliana', slot: '10:30', status: 'Aguardando' },
+    { patient: 'Paciente C (fictício)', proc: 'drenagem', pro: 'ana', slot: '14:00', status: 'Falha' }
+  ];
+  const fromPatient = { Agendado: 'Aguardando', 'Presença confirmada': 'Confirmado', Desistiu: 'Desistiu' };
+  let filtro = 'Todos';
+
+  function items() {
+    const list = seed.map((x) => ({ ...x }));
+    (store.get('agenda') || []).filter((x) => new Date(x.day).toDateString() === tomorrow.toDateString()).forEach((x) => list.push(x));
+    const a = store.get('agendamento'); // agendamento feito pelo paciente nas telas anteriores
+    if (a && new Date(a.day).toDateString() === tomorrow.toDateString())
+      list.push({ patient: 'Paciente Exemplo (fictício)', proc: a.proc, pro: a.pro, slot: a.slot, status: fromPatient[a.status] || 'Aguardando' });
+    return list.sort((x, y) => x.slot.localeCompare(y.slot));
+  }
+  function render() {
+    const all = items(), shown = all.filter((x) => filtro === 'Todos' || x.status === filtro);
+    $('sub').textContent = `${tomorrow.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })} · ${all.length} agendamentos`;
+    $('filtros').innerHTML = '';
+    ['Todos', ...Object.keys(STATUS)].forEach((k) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(filtro === k));
+      b.textContent = k === 'Todos' ? 'Todos' : STATUS[k][1]; b.onclick = () => { filtro = k; render(); }; $('filtros').append(b);
+    });
+    $('vazio').hidden = shown.length > 0;
+    $('lista').innerHTML = '';
+    shown.forEach((x) => {
+      const p = PROFESSIONALS[x.pro], [cls, label] = STATUS[x.status];
+      const c = document.createElement('div'); c.className = 'card row';
+      c.innerHTML = `<span class="avatar ${p.tone}">${p.initials}</span><div style="flex:1"><h3 class="card"></h3><span class="small"></span><br><span class="tag ${cls}" style="margin-top:6px"></span></div><strong>${x.slot}</strong>`;
+      c.querySelector('h3').textContent = x.patient;
+      c.querySelector('.small').textContent = `${PROCEDURES[x.proc].name} · ${p.name}`;
+      c.querySelector('.tag').textContent = label; $('lista').append(c);
+    });
+  }
+  render(); setInterval(render, 2000); // HU24: situação atualiza sem recarregar
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Confirmar agendamento</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <div class="topbar" style="justify-content:flex-start;gap:12px">
+    <a class="icon-btn" href="paciente-horarios.html" aria-label="Voltar e escolher outro horário"><i data-icon="back"></i></a>
+    <p class="brand">BellaData</p>
+  </div>
+  <p class="eyebrow">Quase lá</p>
+  <h1 class="screen">Confirme seu horário</h1>
+  <p style="margin:0 0 16px"><span class="timer" id="timer" role="timer" aria-live="off"><i data-icon="clock"></i><span id="tempo">05:00</span></span></p>
+  <p class="small" style="margin:0 0 24px">Guardamos este horário para você por 5 minutos.</p>
+
+  <section class="card" id="resumo" aria-label="Resumo do agendamento">
+    <div class="row" style="display:flex;gap:14px;align-items:center;margin-bottom:16px">
+      <span class="avatar" id="av"></span><div><h3 class="card" id="pname"></h3><span class="tag" id="ptag">Profissional</span></div>
+    </div>
+    <dl class="summary" style="margin:0">
+      <dt>Procedimento</dt><dd id="rproc"></dd>
+      <dt>Data</dt><dd id="rdata"></dd>
+      <dt>Horário</dt><dd id="rhora"></dd>
+    </dl>
+  </section>
+
+  <div class="notice error" id="expirou" hidden><span class="badge"><i data-icon="clock"></i></span><p><span class="title">A reserva expirou</span><br><span class="small">O horário voltou a ficar livre. Escolha o horário de novo.</span></p></div>
+  <div class="notice error" id="falha" hidden><span class="badge"><i data-icon="clock"></i></span><p><span class="title">Não foi possível confirmar</span><br><span class="small">Nada foi gravado. Tente novamente.</span></p></div>
+
+  <button class="btn btn-primary" id="ok" style="margin-top:8px">Confirmar agendamento <i data-icon="check"></i></button>
+  <a class="btn btn-secondary" id="novo" href="paciente-horarios.html" style="margin-top:12px" hidden>Escolher outro horário</a>
+  <a class="btn btn-text" id="cancel" href="paciente-horarios.html" style="margin-top:8px">Cancelar reserva</a>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const r = store.get('reserva');
+  if (!r) location.replace('paciente-horarios.html');
+  const $ = (id) => document.getElementById(id);
+  const p = PROFESSIONALS[r.pro], d = new Date(r.day);
+  $('av').textContent = p.initials; $('av').className = 'avatar ' + p.tone; $('pname').textContent = p.name;
+  $('rproc').textContent = `${PROCEDURES[r.proc].name} · ${PROCEDURES[r.proc].minutes} min`;
+  $('rdata').textContent = d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+  $('rhora').textContent = r.slot;
+
+  let over = false;
+  function tick() {
+    const left = Math.max(0, r.expiresAt - Date.now()), s = Math.ceil(left / 1000);
+    $('tempo').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $('timer').classList.toggle('low', s <= 60);
+    if (left === 0 && !over) { // RN04: reserva expira em 5 minutos
+      over = true; $('expirou').hidden = false; $('ok').hidden = true; $('cancel').hidden = true; $('novo').hidden = false; clearInterval(t);
+    }
+  }
+  const t = setInterval(tick, 500); tick();
+
+  $('ok').onclick = () => {
+    if (Date.now() >= r.expiresAt) { tick(); return; } // HU10: reserva expirada não confirma
+    const booked = store.get('booked') || [];
+    store.set('booked', [...booked, r.key]);            // RN05/RN06: ocupa o horário
+    store.set('agendamento', { ...r, status: 'Agendado' });
+    store.set('reserva', null);
+    location.href = 'confirmado.html';
+  };
+</script>
+</body>
+</html>

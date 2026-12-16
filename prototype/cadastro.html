@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Criar conta</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <div class="topbar" style="justify-content:flex-start;gap:12px">
+    <a class="icon-btn" href="login.html" aria-label="Voltar"><i data-icon="back"></i></a>
+    <p class="brand">BellaData</p>
+  </div>
+  <p class="eyebrow">Novo acesso</p>
+  <h1 class="screen">Crie sua conta</h1>
+  <p class="body">Preencha seus dados para agendar e receber lembretes.</p>
+  <form id="cad" novalidate>
+    <label class="field"><span class="label">Nome completo</span><span class="control"><i data-icon="user"></i><input name="nome" placeholder="Como podemos te chamar?" autocomplete="name"></span><span class="hint"></span></label>
+    <label class="field"><span class="label">Data de nascimento</span><span class="control"><input name="nasc" type="date"></span><span class="hint"></span></label>
+    <label class="field"><span class="label">WhatsApp</span><span class="control"><i data-icon="phone"></i><input name="tel" type="tel" inputmode="tel" placeholder="(00) 00000-0000" autocomplete="tel"></span><span class="hint"></span></label>
+    <label class="field"><span class="label">E-mail</span><span class="control"><i data-icon="mail"></i><input name="email" type="email" placeholder="seu@email.com" autocomplete="email"></span><span class="hint"></span></label>
+    <div class="notice"><span class="badge"><i data-icon="mail"></i></span><p><span class="title">Lembretes por WhatsApp e e-mail</span><br><span class="small">Enviamos um lembrete 24 horas antes de cada atendimento.</span></p></div>
+    <label class="check"><input type="checkbox" name="termo"><span>Li e concordo com o termo de consentimento para tratamento dos meus dados. <em>(texto final pendente: PD09)</em></span></label>
+    <p class="small" id="termo-erro" style="color:var(--error);margin:-8px 0 16px" hidden>Aceite o termo de consentimento para concluir o cadastro.</p>
+    <button class="btn btn-primary" type="submit">Concluir cadastro <i data-icon="arrow"></i></button>
+  </form>
+  <p class="small" style="margin-top:24px">Já possui uma conta? <a href="login.html">Fazer login</a></p>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const f = document.getElementById('cad');
+  const msgs = { nome: 'Informe seu nome completo.', nasc: 'Informe sua data de nascimento.', tel: 'Informe um WhatsApp com DDD, como (11) 90000-0000.', email: 'Informe um e-mail válido, como nome@email.com.' };
+  const valid = {
+    nome: (v) => v.trim().split(/\s+/).filter(Boolean).length >= 2,
+    nasc: (v) => !!v,
+    tel: (v) => v.replace(/\D/g, '').length >= 10,
+    email: (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim())
+  };
+  f.onsubmit = (e) => {
+    e.preventDefault(); let ok = true, first = null;
+    for (const k of Object.keys(valid)) {
+      const input = f.elements[k], field = input.closest('.field'), bad = !valid[k](input.value);
+      field.classList.toggle('has-error', bad); field.querySelector('.hint').textContent = bad ? msgs[k] : '';
+      if (bad) { ok = false; first = first || input; }
+    }
+    const termo = f.elements.termo.checked; document.getElementById('termo-erro').hidden = termo;
+    if (!termo) ok = false;
+    if (first) first.focus();
+    if (ok) { store.set('user', { name: f.elements.nome.value.trim(), email: f.elements.email.value.trim() }); location.href = 'paciente-horarios.html'; }
+  };
+</script>
+</body>
+</html>

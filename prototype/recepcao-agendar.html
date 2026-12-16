@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BellaData · Agendar em nome do paciente</title>
+<link rel="stylesheet" href="assets/bella.css">
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <div class="topbar"><p class="brand">BellaData</p><span class="tag">Recepção</span></div>
+    <p class="eyebrow">Recepção</p>
+    <h1 class="screen">Agendar para o paciente</h1>
+    <p class="small">Reserva e confirmação em nome de um paciente cadastrado.</p>
+  </header>
+
+  <label class="field"><span class="label">Paciente</span><select class="select" id="pac"><option value="">Selecione o paciente</option></select></label>
+  <label class="field"><span class="label">Procedimento</span><select class="select" id="proc"><option value="">Selecione o procedimento</option></select></label>
+  <div class="field"><span class="label" id="pro-label">Profissional</span>
+    <div class="chips" id="pros" role="group" aria-labelledby="pro-label"></div>
+    <span class="hint" id="pro-hint">Escolha o procedimento para ver os profissionais habilitados.</span></div>
+  <div id="agenda" hidden>
+    <span class="label" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Dia</span>
+    <div class="chips" id="days" role="group" aria-label="Dia"></div>
+    <span class="label" style="display:block;font-size:13px;font-weight:700;margin-bottom:8px">Horários livres</span>
+    <div class="slots" id="slots" role="group" aria-label="Horários"></div>
+  </div>
+  <div class="empty" id="vazio"><i data-icon="search"></i><p class="title">Nenhum horário para mostrar</p><p class="small" style="margin:0">Escolha paciente, procedimento e profissional.</p></div>
+
+  <div id="reserva" hidden>
+    <p><span class="timer" id="timer" role="timer"><i data-icon="clock"></i><span id="tempo">05:00</span></span> <span class="small">Horário guardado para este atendimento.</span></p>
+  </div>
+  <div class="notice error" id="aviso" hidden><span class="badge"><i data-icon="clock"></i></span><p><span class="title" id="avtitle"></span><br><span class="small" id="avtxt"></span></p></div>
+  <div class="notice" id="feito" hidden><span class="badge"><i data-icon="check"></i></span><p><span class="title">Agendamento confirmado</span><br><span class="small" id="feitotxt"></span></p></div>
+
+  <button class="btn btn-primary" id="ok" disabled style="margin-top:8px">Reservar e confirmar <i data-icon="check"></i></button>
+  <a class="btn btn-secondary" href="recepcao-grade.html" style="margin-top:12px">Ver confirmações</a>
+</main>
+<script src="assets/bella.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let pac = '', proc = '', pro = '', day = 0, slot = '', hold = null, timer = null;
+  Object.entries(PATIENTS).forEach(([k, v]) => $('pac').add(new Option(v, k)));
+  Object.entries(PROCEDURES).forEach(([k, p]) => $('proc').add(new Option(`${p.name} · ${p.minutes} min`, k)));
+  const days = [...Array(5)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i + 1); return d; });
+  const booked = () => store.get('booked') || [];
+  const keyOf = (t) => `${pro}|${days[day].toDateString()}|${t}`;
+
+  function warn(t, m) { $('avtitle').textContent = t; $('avtxt').textContent = m; $('aviso').hidden = false; }
+  function release() { clearInterval(timer); hold = null; $('reserva').hidden = true; }
+  function render() {
+    $('pros').innerHTML = '';
+    (proc ? PROCEDURES[proc].pros : []).forEach((k) => { // RN32: só profissionais habilitados
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.setAttribute('aria-pressed', String(pro === k)); b.textContent = PROFESSIONALS[k].name;
+      b.onclick = () => { pro = k; slot = ''; release(); render(); }; $('pros').append(b);
+    });
+    $('pro-hint').textContent = proc ? '' : 'Escolha o procedimento para ver os profissionais habilitados.';
+    const ready = pac && proc && pro; $('agenda').hidden = !ready; $('vazio').hidden = !!ready;
+    if (!ready) { $('ok').disabled = true; return; }
+    $('days').innerHTML = ''; $('slots').innerHTML = '';
+    days.forEach((d, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(day === i));
+      b.textContent = d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+      b.onclick = () => { day = i; slot = ''; release(); render(); }; $('days').append(b);
+    });
+    SLOT_BASE.forEach((t) => {
+      const taken = BUSY[pro].includes(t) || booked().includes(keyOf(t));
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = t; b.disabled = taken;
+      b.setAttribute('aria-pressed', String(slot === t)); if (taken) b.setAttribute('aria-label', `${t}, indisponível`);
+      b.onclick = () => select(t); $('slots').append(b);
+    });
+    $('ok').disabled = !slot || !hold;
+  }
+  function select(t) { // RN02/RN03: quem seleciona primeiro fica com o horário
+    $('aviso').hidden = true; $('feito').hidden = true;
+    if (booked().includes(keyOf(t))) { warn('Horário indisponível', 'Outra pessoa já ficou com ele. Escolha outro horário.'); return; }
+    release(); slot = t; hold = { key: keyOf(t), expiresAt: Date.now() + 5 * 60 * 1000 };
+    timer = setInterval(tick, 500); tick(); $('reserva').hidden = false; render();
+  }
+  function tick() {
+    const left = Math.max(0, hold.expiresAt - Date.now()), s = Math.ceil(left / 1000);
+    $('tempo').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    $('timer').classList.toggle('low', s <= 60);
+    if (!left) { release(); slot = ''; warn('A reserva expirou', 'O horário voltou a ficar livre. Selecione de novo.'); render(); } // RN04
+  }
+  $('pac').onchange = () => { pac = $('pac').value; release(); render(); };
+  $('proc').onchange = () => { proc = $('proc').value; pro = ''; slot = ''; release(); render(); };
+  $('ok').onclick = () => {
+    if (!hold || Date.now() >= hold.expiresAt) { warn('A reserva expirou', 'Selecione o horário de novo.'); return; }
+    store.set('booked', [...booked(), hold.key]);
+    const agenda = store.get('agenda') || [];
+    agenda.push({ patient: PATIENTS[pac], proc, pro, day: days[day].toISOString(), slot, status: 'Aguardando' });
+    store.set('agenda', agenda);
+    $('feitotxt').textContent = `${PATIENTS[pac]} · ${PROCEDURES[proc].name} com ${PROFESSIONALS[pro].name}, às ${slot}.`;
+    $('feito').hidden = false; release(); slot = ''; render();
+  };
+  render();
+</script>
+</body>
+</html>
