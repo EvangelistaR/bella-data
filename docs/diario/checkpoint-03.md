@@ -2,7 +2,10 @@
 
 ## Ferramenta de IA utilizada
 
-**Claude Code** (CLI), modelo Claude Sonnet 5.5, nesta etapa (protótipo, ADR, tags e documentação do checkpoint 03). No checkpoint 02 as documentações registraram Google Antigravity (modelos Gemini e Claude Opus), conforme o [diário do checkpoint 02](checkpoint-02.md). O `AGENTS.md` cita Claude Code, Copilot, Cursor e Kiro como ferramentas possíveis; só as duas acima foram usadas de fato, segundo os registros.
+- **Claude Code** (CLI, modelo Claude Sonnet 5.5): protótipo HTML, ADR 0002, tags e documentação inicial (09/12/2026), e criação das interfaces e documentação de design com o servidor MCP do Figma e ADR 0003 (15/12/2026).
+- **Google Antigravity** (modelo Gemini Carbon): formalização das validações e decisões da Product Owner sobre as interfaces e conteúdos padrão do MVP (23/12/2026, issue #24). No checkpoint 02 também foi utilizado Google Antigravity (modelos Gemini e Claude Opus), conforme o [diário do checkpoint 02](checkpoint-02.md).
+
+O `AGENTS.md` cita Claude Code, Copilot, Cursor e Kiro como ferramentas possíveis; apenas Claude Code e Google Antigravity foram usadas de fato, segundo os registros.
 
 ## 09/12/2026 · Leitura do feedback da issue #18
 
@@ -24,18 +27,6 @@
 - **Onde o agente se conteve:** não inventou usuários, respostas de discovery ou resultados de teste. A conformidade de acessibilidade do protótipo foi apenas calculada (contraste mínimo de 4,66:1 nos pares de cor), não medida com ferramenta. A resposta sobre o que só a IA resolve é proposta e pode concluir que o assistente não é essencial.
 - **Intervenção do POD:** o Tech Lead escolheu deixar o teste com usuários em aberto e pediu só modelos vazios.
 
-## Aprovações do POD
-
-*A preencher pelo POD:* quem aprovou o ajuste do MoSCoW e a validação das PDs deixadas "para verificação posterior" (o diário do checkpoint 02 registra apenas "a PO" e "o Tech Lead", sem os demais integrantes), e quem aprovou o ADR 0002.
-
-## Pendente
-
-- Teste do protótipo com 2 ou mais usuários reais (modelo em [teste-usuarios-cp03.md](../produto/teste-usuarios-cp03.md)).
-- Evidências do discovery (issue #6).
-- Aprovação do ADR 0002 pelo Tech Lead e validação da PO sobre as seções 1.1 e 1.2 do AI Canvas.
-- Confirmar a proteção da `main` e atualizar o remote para `bella-data`.
-
-
 ## 15/12/2026 · Interfaces no Figma a partir das regras de negócio
 
 - **Pedido:** o Tech Lead pediu o briefing "Criação de Interfaces no Figma a partir das Regras de Negócio": analisar o repositório, propor arquitetura de informação e sistema de design, construir as telas no arquivo Figma existente e entregar a documentação em `docs/design/`. Rodou em etapas, com aprovação a cada uma (análise, fichas das telas, ADR 0003, escrita no Figma).
@@ -43,7 +34,7 @@
 - **Onde o agente se conteve:** não desenhou inteligência operacional (item em discussão), seletor de clínicas (PA05, Won't Have) nem tela sem HU (T17 foi removida). Marcou como suposição o que a especificação não cobre: marcação de presença e ausência, origem do valor do contrato, CPF depois do cadastro, convite de usuários, lista de pacientes, remarcação com reserva expirada, leitura do administrador sobre dados clínicos. Retirou da T04 uma mensagem de e-mail de confirmação que não está na especificação.
 - **Erros do agente:** textos cortados e sobreposição em várias telas, ícones repetidos em campos e itens de menu, e uma cor de fundo de etiqueta proposta fora do sistema (aprovada depois pelo Tech Lead). Corrigidos após conferência por captura de tela. Uma chamada de pontos de partida do protótipo falhou e deixou fluxos com nome padrão; foram renomeados.
 - **Intervenção do POD / Tech Lead:** definiu que "Proprietário" é o Administrador e que ele vê todos os dados clínicos; recusou o seletor de clínicas e a premissa sem HU; fixou os nomes das situações (Agendamento Confirmado, Presença confirmada, Ausente, Cancelado); definiu a sessão única, a recusa do segundo acesso e o uso do Devise; aprovou o ADR 0003 condicionado ao design system do Figma, as cores novas das etiquetas e a Inter hospedada localmente; autorizou a escrita no arquivo Figma.
-- **Pendente:** validação e aprovação do Product Owner das lacunas listadas em `docs/design/06-relatorio-de-validacao.md`; ADR do Devise pelo Tech Lead (o ADR 0002 foi aprovado em 15/12/2026); janela compacta e administração em mobile; interações da recepção em web, T02 e canais externos no protótipo; discussão da inteligência operacional.
+- **Pendente (em 15/12):** validação e aprovação do Product Owner das lacunas listadas em `docs/design/06-relatorio-de-validacao.md` *(resolvidas em 23/12/2026, issue #24)*; ADR do Devise pelo Tech Lead (o ADR 0002 e o ADR 0003 foram aprovados em 15/12/2026); janela compacta e administração em mobile; interações da recepção em web, T02 e canais externos no protótipo; discussão da inteligência operacional (`PA20`).
 - **IA e ferramenta utilizadas:** Claude Code (Claude Sonnet 5.5) com o servidor MCP do Figma.
 
 ## 23/12/2026 · Validações e decisões da Product Owner sobre as interfaces (issue #24)
@@ -53,3 +44,20 @@
 - **Onde o agente se conteve e onde ajustou execução:** não presumiu nenhuma regra de negócio nem criou novas histórias sem autorização; também não tomou decisão unilateral sobre inteligência operacional. No ambiente de execução, o primeiro `gh issue view` voltou sem saída em texto padrão (resolvido com `--json`) e os comandos `gh` e `git checkout -b` falharam dentro do sandbox por restrição de escrita em `.git` e leitura da configuração do GitHub CLI, sendo reexecutados pontualmente fora do sandbox.
 - **Intervenção do POD / Product Owner:** decidiu incorporar as lacunas nas histórias existentes (sem criar nova HU): presença/ausência manual pela recepção e pelo profissional responsável em `HU12` e `HU24` (`RN08`); registro de procedimento não invasivo como realizado em `HU14` (`RN12`); busca de pacientes por nome, telefone ou e-mail em `HU07`/`HU11` e `HU17`; valor padrão no procedimento (`HU02`) preenchido e editável no contrato (`HU18`, `RN19`); CPF informável e salvo no cadastro durante a geração do contrato (`HU18`) e nos dados cadastrais (`HU06`, `HU07`, `RN28`); login por e-mail e senha, convite de equipe e recuperação/definição de senha por link de e-mail, sessão única com inatividade de 30 minutos e assinatura presencial em tela cheia sem menu na sessão do profissional (`RN33`, `HU03`, `HU06`, `HU19`); acesso do administrador aos dados clínicos restrito a consulta e exportação de PDF (`RN14`); manutenção do agendamento antigo quando a reserva de 5 minutos da remarcação expira (`HU13`); confirmação da `RN30` e da `RN24`; aprovação dos conteúdos padrão do MVP para `PD05`, `PD07`, `PD09` e `PA07` (com ressalva de revisão jurídica/DPO e homologação na Meta para produção); formalização do nome **Bella** e das quatro situações do agendamento; e definição de que inteligência operacional (`PA20`) será decidida em conjunto com o time se entra e quando.
 - **IA e ferramenta utilizadas:** Google Antigravity (modelo Gemini Carbon).
+
+## Aprovações do POD
+
+Conforme histórico de commits e merges dos PRs no repositório:
+
+- **AI Canvas (issue #7, PR #13):** elaborado por **Bruno Salomão** (Quality & Ops) e revisado/aprovado por **Jéssica Arruda** (Product Owner).
+- **Priorização MoSCoW (issue #8, PR #14):** elaborada por **Bruno Salomão** (Quality & Ops), com ajustes de prioridade definidos por **Jéssica Arruda** (Product Owner) e revisão/merge por **Rafael Silva** (Tech Lead).
+- **Validação e fechamento das PDs (`PD01` a `PD14`, issues #9, #10 e #24; PRs #16 e #20):** propostas técnicas e revisão por **Rafael Silva** (Tech Lead) e decisões de negócio e aprovação final para o MVP por **Jéssica Arruda** (Product Owner).
+- **ADR 0002, ADR 0003, protótipo HTML e interfaces no Figma (PR #21):** aprovados tecnicamente por **Rafael Silva** (Tech Lead) em 15/12/2026 e revisados/mesclados na `main` por **Jéssica Arruda** (Product Owner).
+
+## Pendente
+
+- Teste do protótipo com 2 ou mais usuários reais (modelo em [teste-usuarios-cp03.md](../produto/teste-usuarios-cp03.md)).
+- Aplicação da pesquisa e registro das evidências reais do discovery (issue #6, [evidencias-discovery.md](../produto/evidencias-discovery.md)).
+- Atualização das seções 1.1, 1.2 e 4 do [AI Canvas](../produto/ai-canvas.md) e da prioridade da `HU26` (Bella obrigatória no MVP), conforme decisão da Product Owner.
+- Decisão conjunta do POD sobre inteligência operacional (`PA20`), ajustes visuais remanescentes no Figma ([06-relatorio-de-validacao.md](../design/06-relatorio-de-validacao.md)) e ADR do Devise pelo Tech Lead antes da implementação.
+- Confirmar a proteção da `main`, atualizar a tag `checkpoint-03` no commit final do checkpoint e alinhar o remote para `bella-data`.
