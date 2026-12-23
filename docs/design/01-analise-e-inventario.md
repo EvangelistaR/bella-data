@@ -192,19 +192,19 @@ Painel de ocupação, horários ociosos, padrões de cancelamento, risco de aus�
 | # | Decisão | Substitui | Formalização pendente |
 |--|--|--|--|
 | 1 | Paleta e fontes são as do Figma existente: Inter e a paleta do ADR 0002. O Figma foi lido (somente leitura) e confirmou isso | C3 (Roboto, Raleway, bege, sálvia descartados) | Nenhuma |
-| 2 | "Proprietário" é o Administrador, que vê todos os dados clínicos | C4, D3, I5 | PO atualiza HU03 e critérios de acesso clínico |
-| 3 | O profissional vê pacientes de outros profissionais, mas só a própria grade | D7, I4 | PO atualiza HU03 e HU17 |
+| 2 | "Proprietário" é o Administrador, que vê todos os dados clínicos (somente consulta) | C4, D3, I5 | Formalizado em 23/12/2026 (issue #24: RN14, HU03, HU14 a HU20) |
+| 3 | O profissional vê pacientes de outros profissionais, mas só a própria grade | D7, I4 | Formalizado em 23/12/2026 (issue #24: RN14, HU03, HU17) |
 | 4 | **Sem** seletor de clínica: PA05 é Won't Have | D8 | Nenhuma (mantém o bloqueio) |
-| 5 | O assistente se chama Bella (ou Bella IA) | C2 (nome) | PO atualiza HU26, RN20 a RN22 e AI Canvas |
+| 5 | O assistente se chama Bella (ou Bella IA) | C2 (nome) | Formalizado em 23/12/2026 (issue #24: HU26, RN20 a RN22, PRD e AI Canvas) |
 | 6 | Usar só o arquivo Figma existente como referência do design system, mobile first e depois web | D4, C5 | Nenhuma |
-| 7 | ADR 0003 complementa o 0002 | | Aprovação do Tech Lead |
-| 8 | Sem HU, não entra como premissa: a tela de atendimento (T17) está **removida** do inventário | D5, I6 | Se a PO quiser, criar HU primeiro |
-| 9 | Situações do agendamento: Agendamento Confirmado, Presença confirmada, Ausente, Cancelado. "Ausente" e "Presença confirmada" também são marcadas pela recepção ou pelo profissional que fez o atendimento | D9, I3 | PO atualiza RN08, HU23, HU24 e cria HU para a marcação manual |
-| 10 | O dispositivo de atendimento fica sempre na sessão de quem fez o login; um usuário não pode ter mais de uma sessão autenticada | D6 | PO atualiza HU03/HU19 e define o comportamento do segundo login |
+| 7 | ADR 0003 complementa o 0002 | | Aprovado pelo Tech Lead em 15/12/2026 |
+| 8 | Sem HU, não entra como premissa: a tela de atendimento (T17) está **removida** do inventário | D5, I6 | Registro de não invasivo incorporado em HU14 (23/12/2026) |
+| 9 | Situações do agendamento: Agendamento Confirmado, Presença confirmada, Ausente, Cancelado. "Ausente" e "Presença confirmada" também são marcadas pela recepção ou pelo profissional que fez o atendimento | D9, I3 | Formalizado em 23/12/2026 (issue #24: RN08, HU10 a HU13, HU23, HU24) |
+| 10 | O dispositivo de atendimento fica sempre na sessão de quem fez o login; um usuário não pode ter mais de uma sessão autenticada (expiração em 30 min de inatividade) | D6 | Formalizado em 23/12/2026 (issue #24: RN33, HU03, HU19) |
 
-### Item em aberto: inteligência operacional
+### Item em aberto: inteligência operacional (PA20)
 
-**Em aberto, sem decisão do time. Precisa ser discutido com o time e com a PO.** Fica fora do inventário e do Figma por ora: página 8 ("Inteligência Operacional") e fase 7 do briefing suspensas. O que precisa ser discutido, no mínimo:
+**Em aberto, registrado como PA20 em 23/12/2026 (issue #24): deverá ser definido em conjunto pelo time (POD) se entra no produto e quando.** Fica fora do inventário e do Figma até essa decisão conjunta: página 8 ("Inteligência Operacional") e fase 7 do briefing suspensas. O que precisa ser discutido pelo time, no mínimo:
 
 - se o produto passa a ter análise de ocupação, ociosidade, padrões de cancelamento, risco de ausência e recomendações (hoje a previsão de falta está descartada desde 16/11/2026, e financeiro é "Não contempla", PA09);
 - quais HUs, regras e metas viram a especificação e o MoSCoW;
@@ -218,11 +218,12 @@ Até a decisão: nenhuma tela, componente, dado ou texto de interface sobre o te
 - T17 (hub de atendimento) removida. Anamnese (T18), fotos (T19), contrato (T21) e histórico (T20) são alcançados a partir da grade (T15) e do histórico do paciente, sem tela nova; o registro como "realizado" só existe na HU18 (invasivos) e fica como ação desse fluxo.
 - T20 (Histórico do paciente): visível ao Profissional para qualquer paciente da clínica e ao Administrador; não à Recepção.
 - T30: renomeada "Conversas da Bella"; mantém RN20 a RN22 (a Bella continua restrita à agenda e aos clientes do próprio profissional).
-- Segundo login: o sistema recusa o novo acesso (decidido em 15/12/2026). A tela de login (T01) ganha o estado de erro "já existe uma sessão ativa". A sessão também expira por inatividade (decidido em 15/12/2026), o que resolve o bloqueio de quem perdeu o dispositivo; T01 ganha o aviso "sessão encerrada por inatividade". Pendente: o tempo de inatividade e um ADR para o Devise (AGENTS.md).
+- Segundo login: o sistema recusa o novo acesso (decidido em 15/12/2026). A tela de login (T01) ganha o estado de erro "já existe uma sessão ativa". A sessão também expira por inatividade de **30 minutos** (definido pela PO em 23/12/2026, RN33), o que resolve o bloqueio de quem perdeu o dispositivo; T01 ganha o aviso "sessão encerrada por inatividade". Pendente: um ADR para o Devise pelo Tech Lead (AGENTS.md).
 
-### Lacunas na especificação geradas pelas decisões (para a PO)
+### Lacunas resolvidas pela PO (23/12/2026 · issue #24)
 
-- **Marcação manual de "Presença confirmada" e "Ausente"** pela recepção ou pelo profissional não tem HU: falta definir quando pode ser feita (por exemplo, só após o horário do atendimento), se pode ser desfeita e o efeito na agenda. O desenho prevê a ação na grade (T11, T15) somente depois da HU existir; até lá, só as etiquetas.
-- **"Cancelado"** substitui "desistiu": cobre o cancelamento pelo paciente (HU13) e a resposta "Não" (RN08). Se a recepção pode cancelar em nome do paciente, não há HU.
-- **Registro como "realizado"** só aparece nos critérios da HU18; falta HU para procedimentos não invasivos.
-- **Falha no envio** (HU24) deixa de ser situação do agendamento e vira indicador de entrega do lembrete.
+- **Marcação manual de "Presença confirmada" e "Ausente"** pela recepção (qualquer grade) ou pelo profissional responsável (própria grade): incorporada em `HU12` e `HU24` (`RN08`), sem criar nova HU; permite correção antes do registro como realizado.
+- **"Cancelado"** substitui "desistiu": cobre o cancelamento pelo paciente (`HU13`) e a resposta "Não" (`RN08`).
+- **Registro como "realizado"** para procedimentos não invasivos: incorporado em `HU14` (`RN12`), mantendo em `HU18` o bloqueio sem contrato assinado para procedimentos invasivos.
+- **Falha no envio** (`HU21`, `HU24`) formalizada como indicador separado de entrega do lembrete.
+- **Demais definições da issue #24:** valor padrão no procedimento (`HU02`) editável no contrato (`HU18`, `RN19`); CPF pós-cadastro informável na geração do contrato (`HU18`) e nos dados cadastrais (`HU06`, `HU07`, `RN28`); busca de pacientes em `HU07`/`HU11` e `HU17`; login por e-mail/senha, convite de equipe e recuperação de senha por e-mail, inatividade de 30 min e assinatura em tela cheia sem menu (`RN33`); administrador somente consulta em dados clínicos (`RN14`); remarcação com reserva expirada mantém o horário antigo (`HU13`); conteúdos padrão do MVP aprovados (`PD05`, `PD07`, `PD09`, `PA07`).
