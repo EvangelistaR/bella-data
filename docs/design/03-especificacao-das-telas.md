@@ -12,7 +12,7 @@ Dados nas telas: sempre fictícios. Fora do escopo (não aparece em nenhuma tela
 | Carregando | Esqueleto do conteúdo; botões de envio ficam desabilitados e indicam progresso em texto |
 | Erro de rede | Aviso em texto com "Tentar novamente"; dados já digitados são mantidos |
 | Sem permissão | A ação ou o item de menu não é exibido; acesso direto mostra "Você não tem acesso a esta área" |
-| Sessão | Sessão única por usuário: novo login é recusado enquanto houver sessão ativa; sessão expira por inatividade (ADR 0003, seção 7) |
+| Sessão | Sessão única por usuário: novo login é recusado enquanto houver sessão ativa; sessão expira após 30 minutos de inatividade (RN33, ADR 0003, seção 7) |
 | Situações do agendamento | Agendamento Confirmado, Presença confirmada, Ausente, Cancelado (etiqueta com texto, nunca só cor) |
 | Mobile (< 768 px) | Coluna única, alvo de toque de 44 px, campos de 54 px, listas em cartões |
 | Compacto (768 a 1199 px) | Navegação no topo, 8 colunas, filtros com quebra |
@@ -27,23 +27,22 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 
 ### T01 · Entrar ✔
 - **Módulo / perfil:** Acesso · todos os perfis.
-- **Objetivo:** identificar o usuário e abrir a tela inicial do perfil. Resolve o login obrigatório do paciente para agendar e receber lembretes (RN29).
-- **Informações:** e-mail, senha, link "Criar conta" (paciente). O uso do e-mail como identificador é premissa a confirmar.
-- **Ações:** entrar; mostrar ou ocultar senha; ir para criar conta.
-- **Regras:** HU03 (usuário desativado), HU06, RN29, ADR 0003 (sessão única).
+- **Objetivo:** identificar o usuário e abrir a tela inicial do perfil. Resolve o login obrigatório do paciente para agendar e receber lembretes (RN29, RN33).
+- **Informações:** e-mail, senha, link "Esqueci ou ainda não defini minha senha" e link "Criar conta" (paciente). Uso de e-mail e senha confirmado pela PO (issue #24, RN33).
+- **Ações:** entrar; mostrar ou ocultar senha; solicitar link de recuperação/definição de senha por e-mail (HU06); ir para criar conta.
+- **Regras:** HU03 (usuário desativado e sessão única), HU06, RN29, RN33, ADR 0003.
 - **Permissões:** pública.
-- **Estados:** erro de credenciais; "usuário desativado: acesso negado"; "já existe uma sessão ativa" (novo acesso recusado); aviso "sessão encerrada por inatividade"; paciente vindo de Agendar vê "Entre ou cadastre-se para agendar" (HU06).
+- **Estados:** erro de credenciais; "usuário desativado: acesso negado"; "já existe uma sessão ativa" (novo acesso recusado); aviso "sessão encerrada após 30 minutos de inatividade"; confirmação de envio do link de recuperação/definição de senha; paciente vindo de Agendar vê "Entre ou cadastre-se para agendar" (HU06).
 - **Responsivo:** web em duas áreas (marca e formulário), conforme o Figma Web.
-- **Não incluído:** "Esqueci minha senha": consta no Figma, mas nenhuma HU o descreve.
 
 ### T02 · Criar conta do paciente ✔
 - **Módulo / perfil:** Acesso · Paciente.
 - **Objetivo:** cadastrar o paciente com consentimento LGPD para poder agendar.
-- **Informações:** nome completo, data de nascimento, telefone/WhatsApp, e-mail, aceite do termo de consentimento. A senha é necessária para o login e não está em RN28: premissa a confirmar. CPF não é pedido (RN28).
+- **Informações:** nome completo, data de nascimento, telefone/WhatsApp, e-mail, senha e aceite do termo de consentimento (RN28, RN33). CPF não é exigido no cadastro (pode ser informado depois em T04, T12 ou T21).
 - **Ações:** concluir cadastro; ler o termo; voltar ao login.
-- **Regras:** HU06, RN28, RN14, PD09.
-- **Estados:** campo obrigatório vazio (campo indicado); termo não aceito (motivo informado); contato já cadastrado ("acesse o cadastro existente"); sucesso: conta criada e redirecionamento para Agendar.
-- **Conteúdo provisório:** texto do termo (PD09, DPO).
+- **Regras:** HU06, RN28, RN33, RN14, PD09.
+- **Estados:** campo obrigatório vazio (campo indicado); termo não aceito (motivo informado); contato já cadastrado ("acesse o cadastro existente ou defina/recupere sua senha por e-mail"); sucesso: conta criada e redirecionamento para Agendar.
+- **Conteúdo do termo:** texto padrão do MVP aprovado na seção "Conteúdos padrão do MVP" da especificação funcional (PD09).
 
 ### T03 · Instalar na tela inicial
 - **Módulo / perfil:** Acesso · Paciente.
@@ -95,16 +94,15 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 - **Objetivo:** liberar ou mudar o horário (HU13, RN30).
 - **Informações:** dados e situação do agendamento.
 - **Ações:** cancelar (com confirmação do ato; a qualquer momento antes do atendimento); remarcar (escolher novo horário em T06 com a mesma reserva de 5 minutos).
-- **Estados:** menos de 24h do atendimento: remarcar recusado, com orientação a falar com a clínica ou cancelar; atendimento realizado: nenhuma ação; sucesso do cancelamento: situação "Cancelado" e horário volta a ficar livre; remarcação confirmada: o horário anterior volta a ficar livre.
-- **Lacuna:** o que acontece com o horário antigo se a nova reserva expirar não está definido (I11).
+- **Estados:** menos de 24h do atendimento: remarcar recusado, com orientação a falar com a clínica ou cancelar; atendimento realizado: nenhuma ação; sucesso do cancelamento: situação "Cancelado" e horário volta a ficar livre; remarcação confirmada: o horário anterior volta a ficar livre; nova reserva expirada em 5 minutos durante a remarcação: a nova reserva é liberada e o agendamento antigo permanece mantido e inalterado (HU13, critério 5).
 
 ### T10 · Assinar contrato
 - **Objetivo:** o paciente assina na tela do dispositivo de atendimento (HU19, RN13).
 - **Informações:** texto do contrato com as variáveis preenchidas; área de assinatura.
 - **Ações:** assinar com o dedo; limpar; confirmar.
-- **Regras:** RN12, RN13. O dispositivo está sempre na sessão do profissional autenticado; o paciente não faz login (ADR 0003, seção 7).
+- **Regras:** RN12, RN13, RN33. O dispositivo está sempre na sessão do profissional autenticado; o paciente não faz login (ADR 0003, seção 7).
 - **Estados:** assinatura em branco: confirmação bloqueada; assinatura borrada: limpar e refazer; sucesso: "Contrato assinado em [data e hora]", gravado em PDF não editável no perfil do paciente.
-- **Responsivo:** tela cheia, sem menu, em todas as larguras (proposta de design a validar com a PO).
+- **Responsivo:** tela cheia, sem menu, em todas as larguras (aprovado pela PO em 23/12/2026, issue #24, HU19).
 
 ---
 
@@ -117,17 +115,16 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 - **Ações:** navegar entre dias (premissa dentro da visão diária); abrir detalhe do agendamento.
 - **Regras:** RN01, RN18; só visão diária (PA11).
 - **Estados:** vazio: "Sem atendimentos neste dia"; atualização sem recarregar quando um agendamento muda.
-- **Permissões:** a Recepção não vê anamnese, fotos nem contratos no detalhe.
-- **Pendência:** marcar "Presença confirmada" ou "Ausente" não tem HU; sem ação até existir.
+- **Permissões:** a Recepção não vê anamnese, fotos nem contratos no detalhe; a Recepção pode marcar "Presença confirmada" ou "Ausente" nos agendamentos do dia (HU12, HU24, RN08), enquanto o Administrador apenas consulta a agenda.
 - **Responsivo:** colunas por profissional no desktop; lista por horário no mobile.
 
 ### T12 · Cadastrar paciente
 - **Perfil:** Recepção.
-- **Objetivo:** cadastrar quem procurou a clínica por telefone ou presencialmente (HU07).
-- **Informações:** nome completo, data de nascimento, telefone/WhatsApp, e-mail, aceite do termo; a busca por paciente existente fica na mesma tela (premissa a confirmar).
-- **Ações:** salvar; abrir cadastro existente.
-- **Regras:** RN28, RN14.
-- **Estados:** campo obrigatório vazio: indicado; contato já cadastrado: aviso e exibição do cadastro existente; sucesso: paciente disponível para agendar. O CPF não é pedido (RN28).
+- **Objetivo:** buscar paciente existente ou cadastrar quem procurou a clínica por telefone ou presencialmente (HU07).
+- **Informações:** busca por nome, telefone ou e-mail; cadastro com nome completo, data de nascimento, telefone/WhatsApp, e-mail, CPF opcional e aceite do termo (sem exigir senha no ato, RN28, RN33).
+- **Ações:** pesquisar; salvar; abrir/atualizar cadastro existente; seguir para agendamento.
+- **Regras:** RN14, RN15, RN28, RN33.
+- **Estados:** campo obrigatório vazio: indicado; contato já cadastrado: aviso e exibição do cadastro existente; sucesso: paciente disponível para agendar.
 - **Permissões:** o Profissional não vê a inclusão.
 
 ### T13 · Agendar em nome do paciente ✔
@@ -153,9 +150,8 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 ### T15 · Minha grade do dia
 - **Objetivo:** organizar os atendimentos do dia (HU12). Tela inicial do Profissional.
 - **Informações:** atendimentos em ordem, com paciente, procedimento e situação. Só a própria grade (RN15, RN18).
-- **Ações:** navegar entre dias; abrir o histórico do paciente; ir para Bloqueios.
+- **Ações:** navegar entre dias; marcar "Presença confirmada" ou "Ausente" nos atendimentos do dia (HU12, RN08); abrir o histórico do paciente; ir para Bloqueios.
 - **Estados:** vazio: "Sem atendimentos hoje"; novo agendamento aparece sem recarregar.
-- **Pendência:** marcar "Presença confirmada" ou "Ausente" aguarda HU.
 
 ### T16 · Bloquear folga
 - **Objetivo:** tirar horários livres da oferta (HU25).
@@ -167,34 +163,34 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 ### T18 · Anamnese
 - **Objetivo:** registrar as informações de saúde no modelo do procedimento (HU14) e exportar em PDF (HU15).
 - **Informações:** modelo do procedimento na versão vigente (campos de texto, escolha ou sim/não, obrigatórios ou opcionais); data e profissional responsável.
-- **Ações:** preencher; salvar; reaproveitar a anamnese existente; exportar em PDF.
-- **Regras:** RN10, RN14, RN24, RN25, RN27.
+- **Ações:** preencher; salvar; reaproveitar a anamnese existente; exportar em PDF; registrar atendimento de procedimento não invasivo como realizado (HU14, RN12).
+- **Regras:** RN10, RN12, RN14, RN15, RN24, RN25, RN27.
 - **Estados:** anamnese já preenchida para o mesmo procedimento: apresentada para reaproveitamento; só para outro procedimento: modelo do procedimento atual para nova anamnese (uma por procedimento no mesmo atendimento); procedimento sem modelo: aviso de que falta o modelo; obrigatório vazio: gravação bloqueada e campo indicado; exportar só é oferecido após salvar.
-- **Permissões:** Profissional (preenche e exporta) e Administrador (consulta). A Recepção não vê o conteúdo.
-- **Conteúdo provisório:** campos do modelo padrão (PD05).
+- **Permissões:** Profissional (preenche, registra não invasivo como realizado e exporta) e Administrador (somente consulta e exportação em PDF, HU14 e HU15). A Recepção não vê o conteúdo.
+- **Conteúdo padrão do MVP:** campos do modelo padrão básico definidos na especificação funcional (PD05).
 
 ### T19 · Fotos Antes e Depois
 - **Objetivo:** registrar a evolução do tratamento (HU16, RN11).
 - **Informações:** fotos em ordem cronológica, com data e classificação.
 - **Ações:** enviar foto; escolher "Antes" ou "Depois".
 - **Estados:** sem classificação: gravação bloqueada até escolher; arquivo que não é imagem: envio recusado com aviso; vazio: "Nenhuma foto registrada"; sucesso: foto no histórico.
-- **Permissões:** perfis com acesso clínico; as fotos não aparecem para Recepção. Nunca em log (RN14).
+- **Permissões:** Profissional envia e consulta; Administrador apenas consulta (somente leitura, HU16); as fotos não aparecem para Recepção. Nunca em log (RN14).
 - **Dependência:** armazenamento e criptografia sem ADR (AGENTS.md).
 
 ### T20 · Histórico do paciente
-- **Objetivo:** reunir atendimentos, anamneses, fotos e contratos em um só lugar (HU17).
-- **Informações:** registros em ordem cronológica, com acesso a T18, T19 e T22; a geração de contrato (T21) parte daqui.
+- **Objetivo:** buscar qualquer paciente da clínica e reunir atendimentos, anamneses, fotos e contratos em um só lugar (HU17).
+- **Informações:** busca por nome, telefone ou e-mail; registros em ordem cronológica, com acesso a T18, T19 e T22; a geração de contrato (T21) parte daqui para o Profissional.
 - **Estados:** vazio: "Não há registros para este paciente"; acesso de quem não tem perfil clínico: negado.
-- **Permissões:** Profissional vê pacientes de qualquer profissional da clínica; Administrador consulta; Recepção não acessa.
+- **Permissões:** Profissional consulta e registra em pacientes de qualquer profissional da clínica; Administrador apenas consulta (sem ações de criar anamnese, enviar fotos ou gerar contratos, HU03 e HU17); Recepção não acessa.
 - **Regra de guarda:** nenhuma ação de excluir registros (RN31, HU17).
 
 ### T21 · Gerar contrato
 - **Objetivo:** formalizar procedimento invasivo a partir do modelo (HU18).
-- **Informações:** texto do modelo com nome do paciente, CPF, procedimento, valor, data e riscos preenchidos (RN19); situação do contrato.
-- **Ações:** gerar; levar para assinatura (T10); registrar procedimento como realizado.
-- **Estados:** paciente sem CPF: aviso de que o CPF precisa ser informado; procedimento invasivo sem modelo: aviso de que falta o modelo; sem contrato assinado: registro como realizado bloqueado; com contrato assinado: registro permitido (RN12).
-- **Lacunas:** a origem do "valor" (RN19) não existe no cadastro de procedimentos da HU02; não há HU sobre como o CPF é informado depois do cadastro.
-- **Conteúdo provisório:** texto-base dos contratos (PD07).
+- **Informações:** texto do modelo com nome do paciente, CPF, procedimento, valor (preenchido com o valor padrão do procedimento da HU02 e ajustável pelo profissional antes de gerar), data e riscos preenchidos (RN19); situação do contrato.
+- **Ações:** informar/salvar CPF no cadastro quando ausente (RN28); ajustar valor se necessário; gerar; levar para assinatura (T10); registrar procedimento invasivo como realizado.
+- **Estados:** paciente sem CPF: aviso e campo para informar e salvar o CPF no cadastro antes de gerar (HU18, critério 2); procedimento invasivo sem modelo: aviso de que falta o modelo; sem contrato assinado: registro como realizado bloqueado; com contrato assinado: registro permitido (RN12).
+- **Permissões:** exclusivo do Profissional (o Administrador apenas consulta contratos assinados em T22, HU18 e HU20).
+- **Conteúdo padrão do MVP:** texto-base padrão de contrato definido na especificação funcional (PD07).
 
 ### T22 · Contrato assinado
 - **Objetivo:** comprovar o consentimento (HU20).
@@ -215,16 +211,15 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 
 ### T24 · Procedimentos
 - **Objetivo:** cadastrar procedimentos oferecidos (HU02).
-- **Informações:** nome, duração (obrigatória), marca de invasivo, modelo de anamnese associado.
+- **Informações:** nome, duração (obrigatória), valor padrão (para preenchimento sugerido do contrato, RN19), marca de invasivo, modelo de anamnese associado.
 - **Ações:** criar, editar.
 - **Estados:** duração vazia: gravação bloqueada e campo indicado; procedimento invasivo: aviso de que exige contrato; procedimento sem profissional vinculado não aparece ao paciente.
-- **Lacuna:** a HU02 não prevê o campo "valor" usado no contrato (RN19).
 
 ### T25 · Usuários e perfis
 - **Objetivo:** cadastrar a equipe e atribuir perfis (HU03).
-- **Informações:** lista com busca e filtro por perfil; nome, e-mail, etiqueta de perfil (Administrador, Profissional, Recepção) e situação ativo ou desativado.
-- **Ações:** cadastrar usuário; atribuir perfil; desativar. A forma de convite ou ativação do acesso não está na especificação.
-- **Estados:** vazio: "Nenhum usuário"; sem resultados da busca; usuário desativado: acesso negado no login (T01).
+- **Informações:** lista com busca e filtro por perfil; nome, e-mail, etiqueta de perfil (Administrador, Profissional, Recepção) e situação ativo, convite pendente ou desativado.
+- **Ações:** cadastrar usuário e disparar convite por e-mail para definição de senha e ativação da conta (RN33, HU03); atribuir perfil; desativar.
+- **Estados:** vazio: "Nenhum usuário"; sem resultados da busca; convite enviado por e-mail; usuário desativado: acesso negado no login (T01).
 - **Fora de escopo:** limites de plano (o texto "acessos no plano Team" do Figma não vem da especificação).
 
 ### T26 · Modelos de contrato
@@ -232,15 +227,15 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 - **Informações:** lista de modelos e editor com texto, variáveis (nome do paciente, CPF, procedimento, valor, data, riscos) e o texto de riscos.
 - **Ações:** criar, editar.
 - **Estados:** modelo sem texto de riscos: gravação bloqueada; modelo alterado: contratos já assinados permanecem como foram assinados.
-- **Conteúdo provisório:** texto-base (PD07).
+- **Conteúdo padrão do MVP:** texto-base definido na especificação funcional (PD07).
 
 ### T27 · Modelos de anamnese
 - **Objetivo:** montar o formulário de saúde de cada procedimento (HU27).
 - **Informações:** lista de modelos (o padrão básico do sistema e os da clínica) e editor de campos (texto, escolha, sim/não; obrigatório ou opcional); procedimentos associados; versão.
 - **Ações:** criar; copiar o modelo padrão; editar (gera nova versão); associar a procedimentos; remover.
-- **Regras:** RN23 a RN26.
+- **Regras:** RN23 a RN26 (RN24 conferida e confirmada no rodapé do editor).
 - **Estados:** modelo sem campos: gravação bloqueada; modelo removido que já foi usado: deixa de ser oferecido e as anamneses existentes ficam; anamneses já preenchidas mantêm a versão em que foram preenchidas.
-- **Conteúdo provisório:** campos do modelo padrão (PD05).
+- **Conteúdo padrão do MVP:** 10 campos do modelo padrão básico definidos na especificação funcional (PD05).
 - **Fora de escopo:** campos de assinatura e marcações anatômicas (PA01).
 
 ---
@@ -272,19 +267,19 @@ Em cada ficha, "Responsivo" traz só o que difere do padrão acima. ✔ indica t
 
 ---
 
-## Resumo de lacunas para a PO
+## Resumo de lacunas resolvidas pela PO (issue #24 · 23/12/2026)
 
-| # | Lacuna | Telas |
-|--|--|--|
-| 1 | Marcar "Presença confirmada" e "Ausente" pela recepção ou profissional: sem HU | T11, T15 |
-| 2 | Origem do "valor" do contrato: a HU02 não tem o campo | T21, T24 |
-| 3 | Como o CPF é informado depois do cadastro: sem HU | T21 |
-| 4 | Forma de criar e ativar o acesso de usuário da equipe: sem HU | T25 |
-| 5 | Lista e busca de pacientes: sem HU própria | T12, T20 |
-| 6 | Senha no cadastro, identificador de login e recuperação de senha: não definidos | T01, T02 |
-| 7 | Remarcação cuja nova reserva expira: efeito sobre o horário antigo | T09 |
-| 8 | Registro como "realizado" para procedimentos não invasivos: sem HU | T15, T21 |
-| 9 | Tempo de inatividade da sessão e ADR para o Devise | T01 |
-| 10 | Administrador: só consulta anamnese e fotos? | T18, T19 |
-| 11 | Tela de assinatura em tela cheia, sem menu | T10 |
-| 12 | Conteúdos pendentes: modelo padrão de anamnese (PD05), texto dos contratos (PD07), termo LGPD (PD09), mensagens do WhatsApp (PA07) | T02, T18, T21, T26, T27, T28 |
+| # | Lacuna original | Resolução da PO na especificação | Telas |
+|--|--|--|--|
+| 1 | Marcar "Presença confirmada" e "Ausente" pela recepção ou profissional | Incorporado em `HU12` e `HU24` (`RN08`), sem criar nova HU | T11, T14, T15 |
+| 2 | Origem do "valor" do contrato | Valor padrão cadastrado em `HU02`, preenchido automaticamente e ajustável em `HU18` (`RN19`) | T21, T24 |
+| 3 | Como o CPF é informado depois do cadastro | Informável e salvo no cadastro direto ao gerar contrato (`HU18`) e nos dados cadastrais (`HU06`, `HU07`, `RN28`) | T04, T12, T21 |
+| 4 | Forma de criar e ativar o acesso de usuário da equipe | Convite por e-mail com link para definir senha e ativar a conta (`HU03`, `RN33`) | T25 |
+| 5 | Lista e busca de pacientes | Incorporada por nome, telefone ou e-mail em `HU07`/`HU11` (recepção) e `HU17` (profissional e administrador) | T12, T20 |
+| 6 | Senha no cadastro, identificador de login e recuperação de senha | Login por e-mail e senha, senha no auto-cadastro (`HU06`) e link de recuperação/definição por e-mail (`RN33`) | T01, T02 |
+| 7 | Remarcação cuja nova reserva expira: efeito sobre o horário antigo | Nova reserva é liberada e agendamento original permanece mantido (`HU13`, critério 5) | T09 |
+| 8 | Registro como "realizado" para procedimentos não invasivos | Incorporado em `HU14` (`RN12`), sem exigir contrato assinado | T15, T18 |
+| 9 | Tempo de inatividade da sessão e ADR para o Devise | Inatividade definida em 30 minutos (`RN33`); ADR do Devise permanece com o Tech Lead | T01 |
+| 10 | Administrador: só consulta anamnese e fotos? | Confirmado: somente leitura (e exportação de PDF), sem preencher, enviar ou gerar registros clínicos (`RN14`, `HU03`) | T18, T19, T20, T21 |
+| 11 | Tela de assinatura em tela cheia, sem menu | Aprovada na sessão autenticada do profissional (`HU19`, `RN33`) | T10 |
+| 12 | Conteúdos pendentes (PD05, PD07, PD09 e PA07) | Textos e campos padrão aprovados para o MVP na especificação funcional, com nota de revisão jurídica/operacional para produção | T02, T18, T21, T26, T27, T28 |

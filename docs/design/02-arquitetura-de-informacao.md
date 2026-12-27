@@ -71,7 +71,7 @@ Profundidade máxima: 3 níveis a partir do menu. A anamnese, as fotos e o contr
 |--|--|--|
 | Linha da grade (profissional) | Histórico do paciente, anamnese, fotos | Perfil Profissional |
 | Linha da grade (recepção, administrador) | Detalhe do agendamento (situação, paciente, procedimento) | Recepção não vê dados clínicos |
-| Detalhe do agendamento | Marcar "Presença confirmada" ou "Ausente" | Recepção ou profissional; **ação pendente de HU** (ver seção 7) |
+| Detalhe do agendamento | Marcar "Presença confirmada" ou "Ausente" | Recepção ou profissional responsável (HU12, HU24, RN08) |
 | Histórico do paciente | Gerar contrato | Procedimento invasivo (HU18) |
 | Contrato gerado | Assinatura, em tela cheia | HU19 |
 | Procedimento (administrador) | Modelo de anamnese associado | HU02 |
@@ -111,16 +111,16 @@ Pontos de atenção: a especificação não diz se o administrador **cria** anam
 | Gestão | Funciona, mas pensada para desktop; acesso por "Mais" | Barra superior | Barra lateral com grupo Gestão |
 | Instalação (HU05) | Convite discreto na primeira visita em navegador compatível | — | — |
 
-Tela de assinatura sem menu: **proposta de design**, para o paciente não navegar pela sessão do profissional (que mostra dados clínicos) enquanto assina. Precisa de validação da PO.
+Tela de assinatura sem menu: **aprovada pela PO em 23/12/2026 (issue #24, RN33, HU19)**, para o paciente não navegar pela sessão do profissional (que mostra dados clínicos) enquanto assina.
 
-## 7. Itens que dependem de decisão da PO
+## 7. Decisões da PO sobre a arquitetura (23/12/2026 · issue #24)
 
-1. **Marcação manual de "Presença confirmada" e "Ausente"**: sem HU; a ação aparece no detalhe do agendamento só depois que a HU existir.
-2. **Meus agendamentos** depende da HU13 (Could Have).
-3. **Lista e busca de pacientes** são o ponto de entrada de HU07, HU11 e HU17, mas nenhuma HU descreve a lista. O desenho trata a busca como parte dessas telas. Confirmar.
-4. **Administrador e anamnese/fotos**: apenas consulta, conforme o acesso clínico decidido. Confirmar se também pode editar.
-5. **Tempo de inatividade** da sessão (e ADR para o Devise).
-6. **Inteligência operacional**: em aberto; fora desta arquitetura.
+1. **Marcação manual de "Presença confirmada" e "Ausente"**: incorporada em `HU12` e `HU24` (`RN08`); a ação na grade/detalhe (T11, T14, T15) passa a ter respaldo na especificação.
+2. **Meus agendamentos** segue vinculada à `HU13` (Could Have); sem ela, a inicial do paciente é `T06`.
+3. **Lista e busca de pacientes** confirmadas como parte de `HU07`/`HU11` (recepção, só dados cadastrais) e `HU17` (profissional e administrador, qualquer paciente da clínica).
+4. **Administrador e dados clínicos (anamnese, fotos, histórico e contratos)**: confirmado acesso **somente consulta** (leitura e exportação de PDF, sem preencher, enviar ou gerar registros clínicos; `RN14`, `HU03`).
+5. **Tempo de inatividade da sessão**: definido pela PO em **30 minutos** (`RN33`); resta o ADR do Devise com o Tech Lead.
+6. **Inteligência operacional (`PA20`)**: deverá ser definido em conjunto com o time se entra e quando; permanece fora desta arquitetura até decisão conjunta.
 
 ## 8. Perguntas
 

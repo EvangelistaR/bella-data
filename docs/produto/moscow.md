@@ -27,10 +27,10 @@ Classificação das 27 histórias de usuário da [especificação funcional](../
 | HU01 | Configurar a agenda do profissional | |
 | HU02 | Cadastrar procedimentos | |
 | HU03 | Gerenciar usuários e perfis de acesso | |
-| HU04 | Manter modelos de contrato | PD07 (texto-base) |
+| HU04 | Manter modelos de contrato | |
 | HU05 | Instalar o aplicativo na tela inicial | |
-| HU06 | Cadastrar-se como paciente | PD09 (termo LGPD) |
-| HU07 | Cadastrar paciente pela recepção | PD09 (termo LGPD) |
+| HU06 | Cadastrar-se como paciente | |
+| HU07 | Cadastrar paciente pela recepção | |
 | HU08 | Consultar horários disponíveis | |
 | HU09 | Reservar horário temporariamente | |
 | HU10 | Confirmar o agendamento | |
@@ -40,12 +40,12 @@ Classificação das 27 histórias de usuário da [especificação funcional](../
 | HU15 | Exportar a anamnese em PDF | |
 | HU16 | Registrar fotos "Antes" e "Depois" | |
 | HU17 | Consultar o histórico do paciente | |
-| HU18 | Gerar contrato do procedimento invasivo | PD07 (texto-base) |
+| HU18 | Gerar contrato do procedimento invasivo | |
 | HU19 | Assinar o contrato no dispositivo | |
 | HU20 | Consultar contrato assinado | |
-| HU21 | Receber lembrete por WhatsApp | PA07 |
+| HU21 | Receber lembrete por WhatsApp | PA07 (provedor e homologação) |
 | HU22 | Receber lembrete por e-mail com anexo de calendário | |
-| HU27 | Manter modelos de anamnese | PD05 (modelo padrão) |
+| HU27 | Manter modelos de anamnese | |
 
 ## Should Have
 
@@ -54,7 +54,7 @@ Classificação das 27 histórias de usuário da [especificação funcional](../
 | HU23 | Confirmar presença pelo lembrete | |
 | HU24 | Acompanhar as confirmações | |
 | HU25 | Bloquear horários de folga | |
-| HU26 | Consultar agenda, clientes e procedimentos pelo WhatsApp | |
+| HU26 | Consultar agenda, clientes e procedimentos pela Bella no WhatsApp | |
 
 ## Could Have
 
@@ -94,7 +94,8 @@ Dependem de definição e não geram desenvolvimento por conta própria.
 |--|--|
 | Atendimento a várias clínicas ou unidades | PA05 |
 | Viabilidade da criptografia de ponta a ponta | PA06 |
-| Consentimento, modelos aprovados e custo do WhatsApp | PA07 |
+| Provedor oficial, homologação operacional de modelos e custo do WhatsApp (consentimento e texto-base do MVP definidos em 23/12/2026, issue #24) | PA07 |
+| Inteligência operacional e preditiva: definir em conjunto com o time se entra e quando | PA20 |
 
 O PA10 (paciente sem e-mail ou sem WhatsApp) foi decidido pela PO em 09/12/2026: os dois são obrigatórios no cadastro (RN28).
 
@@ -106,16 +107,17 @@ O comportamento que depende de uma pendência aberta fica bloqueado até a decis
 |--|--|--|
 | PD01 | Resolvida | HU01, HU02, HU08, HU11 |
 | PD02 | Resolvida | HU13 |
-| PD03 | Resolvida | HU23, HU24 |
+| PD03 | Resolvida | HU12, HU23, HU24 |
 | PD04 | Resolvida | HU21, HU22 |
-| PD05 | Resolvida em parte (falta o conteúdo do modelo padrão) | HU27 |
-| PD06 | Resolvida | HU02, HU18 |
-| PD07 | Resolvida em parte (textos-base posteriores) | HU04, HU18 |
+| PD05 | Resolvida (campos do modelo padrão aprovados para o MVP em 23/12/2026) | HU27 |
+| PD06 | Resolvida | HU02, HU14, HU18 |
+| PD07 | Resolvida (texto-base padrão aprovado para o MVP em 23/12/2026; revisão jurídica para produção) | HU02, HU04, HU18 |
 | PD08 | Resolvida (requisitos adicionais em PA19, fora do MVP) | HU19 |
-| PD09 | Resolvida em parte (falta o texto do termo LGPD) | HU06, HU07 |
+| PD09 | Resolvida (termo padrão aprovado para o MVP em 23/12/2026; revisão do DPO para produção) | HU06, HU07 |
 | PD10 | Resolvida | HU06, HU17, HU20 |
 | PD11 | Resolvida | HU01, HU12, HU25 |
 
 ## Pontos para validação
 
-- **Pendências parciais em histórias Must Have:** conteúdo do modelo padrão de anamnese (`PD05` → `HU27`), textos-base dos contratos (`PD07` → `HU04`, `HU18`) e texto final do termo LGPD (`PD09` → `HU06`, `HU07`).
+- **Revisão jurídica e operacional para produção:** o modelo padrão de anamnese (`PD05`), o texto-base de contrato (`PD07`), o termo de consentimento LGPD (`PD09`) e o modelo de mensagem do WhatsApp (`PA07`) já possuem versão padrão aprovada pela PO para o MVP (issue #24); antes de operação comercial, `PD07` e `PD09` passam por revisão do Jurídico/DPO e `PA07` por homologação no provedor oficial.
+- **Inteligência operacional e preditiva (`PA20`):** deverá ser definido em conjunto com o time (POD) se entra no produto e quando.

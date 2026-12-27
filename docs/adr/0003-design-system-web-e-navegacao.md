@@ -73,8 +73,8 @@ O estado de entrega do lembrete (falha no envio, HU21 e HU24) é um indicador se
 
 ### 7. Sessão única e dispositivo de atendimento
 
-- O dispositivo de atendimento está sempre na sessão de quem fez o login. Na assinatura de contrato (HU19), a tela é exibida na sessão do profissional autenticado, e o paciente assina nela sem login próprio.
-- Um usuário não pode estar autenticado em mais de uma sessão ao mesmo tempo. Quando já existe uma sessão ativa, o sistema **recusa o novo acesso** e mantém a sessão anterior. A tela de login exibe a mensagem de recusa, em texto, explicando que há outra sessão ativa. A sessão também é encerrada por inatividade; a tela de login mostra então o aviso "sessão encerrada por inatividade". O tempo de inatividade ainda não foi definido (pendente com a PO). Tecnicamente o controle será feito com o Devise, que não consta no [ADR 0001](0001-stack-tecnologica.md): pelo AGENTS.md, precisa de ADR próprio aprovado pelo Tech Lead antes de ser adicionado.
+- O dispositivo de atendimento está sempre na sessão de quem fez o login. Na assinatura de contrato (HU19), a tela é exibida em tela cheia e sem menu de navegação na sessão do profissional autenticado, e o paciente assina nela sem login próprio (RN33).
+- Um usuário não pode estar autenticado em mais de uma sessão ao mesmo tempo. Quando já existe uma sessão ativa, o sistema **recusa o novo acesso** e mantém a sessão anterior. A tela de login exibe a mensagem de recusa, em texto, explicando que há outra sessão ativa. A sessão também é encerrada após **30 minutos de inatividade** (definido pela PO em 23/12/2026, issue #24, RN33); a tela de login mostra então o aviso "sessão encerrada por inatividade". Tecnicamente o controle será feito com o Devise, que não consta no [ADR 0001](0001-stack-tecnologica.md): pelo AGENTS.md, precisa de ADR próprio aprovado pelo Tech Lead antes de ser adicionado.
 
 ### 8. Nome do assistente: Bella
 
@@ -91,7 +91,7 @@ Esta decisão vale desde que o desenho siga o design system do arquivo Figma "Be
 
 ### 11. Fora desta decisão
 
-Inteligência operacional (ocupação, ociosidade, padrões de cancelamento, risco de ausência, previsões e recomendações) está **em aberto**, sem decisão do time, e não é desenhada. Nenhuma tela, componente ou token é criado para ela até haver decisão da PO e atualização da especificação.
+Inteligência operacional (ocupação, ociosidade, padrões de cancelamento, risco de ausência, previsões e recomendações) está registrada como ponto em aberto **PA20** (23/12/2026, issue #24: definir em conjunto com o time se entra e quando) e não é desenhada. Nenhuma tela, componente ou token é criado para ela até haver decisão conjunta do time e atualização da especificação.
 
 ## Alternativas consideradas
 
@@ -103,7 +103,7 @@ Inteligência operacional (ocupação, ociosidade, padrões de cancelamento, ris
 
 ## Consequências
 
-- Divergem da especificação atual e **precisam ser formalizados pela PO** em `docs/specs/` e `docs/produto/` (o agente não os altera): administrador com acesso a todos os dados clínicos (HU03, HU17 e critérios de "acesso a dados clínicos"); profissional vendo pacientes de outros profissionais (HU03, critério 2); nomes unificados das situações do agendamento ("Cancelado" no lugar de "desistiu"), a nova situação "Ausente" e a marcação manual de "Presença confirmada" e "Ausente" por recepção e profissional (RN08, HU23, HU24); sessão única por usuário e assinatura na sessão do profissional (RN15, HU19); nome "Bella" nas HU26, RN20 a RN22 e no AI Canvas.
+- Formalizados pela PO em `docs/specs/` e `docs/produto/` em **23/12/2026 (issue #24)**: administrador com acesso somente consulta a todos os dados clínicos (`RN14`, `HU03`, `HU14` a `HU20`); profissional vendo pacientes de outros profissionais (`HU03`, `HU17`); nomes unificados das situações do agendamento (`Agendamento Confirmado`, `Presença confirmada`, `Ausente`, `Cancelado`) e marcação manual de `Presença confirmada` e `Ausente` por recepção e profissional responsável (`RN08`, `HU12`, `HU23`, `HU24`); sessão única com expiração em 30 minutos de inatividade e assinatura em tela cheia sem menu na sessão do profissional (`RN33`, `HU03`, `HU19`); nome **Bella** nas `HU26`, `RN20` a `RN22`, `PRD`, `MoSCoW`, `Hipótese` e `AI Canvas`.
 - RN22 permanece: o assistente atende o profissional apenas sobre a própria agenda e clientes, mesmo que no sistema ele veja mais pacientes. A diferença deve ser explícita no desenho.
 - O design depende do Figma existente; mudanças no Figma devem ser refletidas aqui e no ADR 0002.
 - Contraste e acessibilidade seguem como meta, a ser conferida com ferramenta antes do checkpoint 05 (ADR 0002).
